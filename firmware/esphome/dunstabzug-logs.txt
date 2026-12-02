@@ -1,0 +1,6 @@
+INFO ESPHome 2026.11.2
+INFO Loaded validated config cache for dunstabzug.yaml, skipping validation.
+INFO Starting log output from 192.168.178.54 using esphome API
+INFO Successfully resolved dunstabzug @ 192.168.178.54 in 0.000s
+INFO Can't connect to ESPHome API for dunstabzug @ 192.168.178.54: Error connecting to [AddrInfo(family=<AddressFamily.AF_INET: 2>, type=<SocketKind.SOCK_STREAM: 1>, proto=6, sockaddr=IPv4Sockaddr(address='192.168.178.54', port=6053))]: [Errno 113] Connect call failed ('192.168.178.54', 6053) (SocketAPIError)
+INFO Trying to connect to dunstabzug @ 192.168.178.54 in the background

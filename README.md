@@ -93,7 +93,7 @@ smart-range-hood-esp32/
 │   ├── traegerplatte/        # carrier plate drilling template 1:1 (Python → SVG)
 │   └── einkaufsliste-reichelt.md   # BOM with Reichelt links (German)
 └── firmware/
-    └── esphome/              # ESPHome test configurations
+    └── esphome/              # dunstabzug.yaml (main) + test configurations
 ```
 
 ## Development Roadmap
@@ -107,7 +107,8 @@ smart-range-hood-esp32/
 - [x] Design PCB (160 × 100 mm, 2 layers, THT, DRC clean)
 - [ ] Bench-test series capacitor values
 - [ ] Electrical review of the mains side, then order PCB
-- [ ] Implement ESP32 firmware (ESPHome test configs exist)
+- [x] ESP32 firmware on the bare board, function test in Home Assistant passed
+- [ ] Final firmware on the PCB (capacitor values, temperature sensor)
 - [ ] Integrate MQTT and Home Assistant
 - [ ] Perform electrical safety and functional testing
 

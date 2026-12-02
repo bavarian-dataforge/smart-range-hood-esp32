@@ -387,6 +387,26 @@ Die Architektur ist ein Konzept, **kein freigegebener 230-V-Verdrahtungsplan**.
 - OTA-Updates
 - Optional: Nachlauf (z. B. 10 min Stufe 1, dann aus), Filterstunden-Zähler, Übertemperatur-Abschaltung
 
+### Stand 02.12.2026: Funktionstest auf dem nackten Board
+
+Hauptkonfiguration: [`esphome/dunstabzug.yaml`](../firmware/esphome/dunstabzug.yaml) (Lüfter mit 4 verriegelten Relaisstufen und Anlauf-Boost, Licht-PWM auf GPIO25, WLAN-Signal, Laufzeit, Status-LED; DS18B20 vorbereitet, noch auskommentiert).
+
+- **Board:** ESP32-DevKitC mit ESP-32U-Modul (Nachbau WROOM-32U, ESP32 rev 3.1), externe u.FL-Antenne. Pinreihenfolge entspricht DevKitC V4 und damit J7/J8.
+- **Flashen:** erstes Mal per USB über den Web-Flasher des ESPHome-Add-ons, danach per WLAN. OTA nur verschlüsselt (`encryption:`), API mit Noise-Verschlüsselung.
+- **Relais auf der Platine nicht invertiert:** Der ULN2003 schaltet bei HIGH (anders als viele fertige Relaismodule).
+- **Funktionstest in Home Assistant bestanden:** Start aus dem Stillstand 2 s Boost, dann Zielstufe; Stufenwechsel ohne Boost mit 300 ms Pause; immer nur ein Relais (Interlock); nach Neustart alles aus; Licht an/aus/dimmbar.
+- **Noch offen:** `reboot_timeout: 0s` bei `wifi` und `api` auch in der Add-on-Konfiguration ergänzen; API-Schlüssel und AP-Passwort in die Secrets des Add-ons verschieben (stehen dort noch im Klartext); DS18B20 aktivieren, sobald vorhanden.
+
+**WLAN-Messung (02.12.2026):**
+
+| Situation | Signal |
+|---|---|
+| ohne Antenne, Küche, am Mac | −76 dBm |
+| mit Antenne, neben Laptop und USB-Dongle | −91 bis −92 dBm, keine Verbindung |
+| mit Antenne, Wohnzimmer nahe Zugangspunkt | −60 dBm |
+
+Folgerung: USB-3-Dongles stören 2,4 GHz deutlich; die Antenne ist Pflicht. Vor dem Einbau den Empfang am echten Einbauort messen (Ziel besser als ca. −75 dBm), sonst Antenne aus dem Edelstahl herausführen.
+
 ### Stufen und Prozentwerte
 
 | Modus | UI-Wert |
@@ -576,7 +596,7 @@ Erste Fassung (22.11.2026, Regel 2 mm): L–N mindestens 2,45 mm, über CM3 nur 
 - [ ] Display-Fenster ausmessen und Blende planen
 - [ ] Platz im Kamin messen (Breite/Tiefe/Höhe neben dem Abluftkanal), Befestigungsmöglichkeit, lässt sich das untere Kaminteil verschieben?
 - [x] Netzanschluss liegt im Aufnahmeraum (Abschnitt 5a)
-- [ ] WLAN-Empfangstest mit Dev-Board im geschlossenen Aufnahmeraum
+- [ ] WLAN-Empfangstest mit Dev-Board im geschlossenen Aufnahmeraum (erste Messungen 02.12.2026 in Abschnitt 7)
 - [x] Kabelweg: Netz, Motor und Licht liegen bereits im Aufnahmeraum (Abschnitt 5a)
 - [ ] Leitungen im Anschlussraum durchmessen (Abschnitt 5a, Tabelle „Vorhandene Leitungen“)
 - [x] Spot-Leitung: 12 V DC, getestet (23.11.2026)
@@ -615,16 +635,17 @@ Erste Fassung (22.11.2026, Regel 2 mm): L–N mindestens 2,45 mm, über CM3 nur 
 - [x] ESP32-DevKitC-32U (2 Stück mit Antenne) bestellt
 - [ ] **Vor der Bestellung besprechen:** Q1 (AO3400A, SOT-23) ist das einzige SMD-Teil. Entweder selbst löten (Lötkolben mit feiner Spitze oder Heißluft, Flussmittel) oder Teilbestückung beim Hersteller (JLCPCB, LCSC C20917; dafür BOM + Bestückungsdatei erzeugen)
 - [ ] Platine bestellen (nach Prüfung durch die EFKffT und Gegencheck durch den Elektriker)
-- [ ] DevKitC-Reihenabstand am echten Board nachmessen
-- [ ] ESPHome-Konfiguration mit Zustandslogik, auf Dev-Board ohne Netzspannung testen
+- [ ] DevKitC-Reihenabstand am echten Board nachmessen (Pinreihenfolge bereits geprüft, 02.12.2026)
+- [x] ESPHome-Konfiguration mit Zustandslogik, auf Dev-Board ohne Netzspannung getestet (`esphome/dunstabzug.yaml`, 02.12.2026)
+- [ ] Add-on-Konfiguration: `reboot_timeout: 0s` ergänzen, Schlüssel und AP-Passwort in Secrets verschieben
 - [ ] Leistungsplatine fachgerecht entwickeln und prüfen lassen
-- [ ] Home-Assistant-Integration
+- [x] Home-Assistant-Integration (Gerät „dunstabzug“, 02.12.2026)
 - [ ] Inbetriebnahme und Kalibrierung dokumentieren
 
 ## 12. Nächste Schritte
 
 1. **Dokumentieren:** Motorverdrahtung, Lampe, Platz in der Kaminverkleidung (Abschnitt 10). Kostet wenig und blockiert alles andere.
-2. **Firmware ohne Netzspannung starten:** ESP32-Dev-Board, ESPHome-Grundkonfiguration, Relais/LEDs als Platzhalter, HA-Dashboard und ggf. BLE-Taster ausprobieren. Dabei gleich den WLAN-Empfang an der Einbaustelle in der Verkleidung testen. Ungefährlich und unabhängig vom Regelverfahren.
+2. **Erledigt 02.12.2026 – Firmware ohne Netzspannung starten:** ESP32-Dev-Board, ESPHome-Grundkonfiguration, Relais/LEDs als Platzhalter, HA-Dashboard und ggf. BLE-Taster ausprobieren. Dabei gleich den WLAN-Empfang an der Einbaustelle in der Verkleidung testen. Ungefährlich und unabhängig vom Regelverfahren.
 3. **Parallel:** Testaufbau für Variante A und B mit Fachkraft planen.
 4. **Danach:** KiCad-Logikplatine, wenn ESP32-Variante und Bedienung feststehen.
 

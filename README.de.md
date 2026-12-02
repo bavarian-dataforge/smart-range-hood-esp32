@@ -93,7 +93,7 @@ smart-range-hood-esp32/
 │   ├── traegerplatte/        # Bohrschablone der Trägerplatte 1:1 (Python → SVG)
 │   └── einkaufsliste-reichelt.md   # Stückliste mit Reichelt-Links
 └── firmware/
-    └── esphome/              # ESPHome-Testkonfigurationen
+    └── esphome/              # dunstabzug.yaml (Haupt) + Testkonfigurationen
 ```
 
 ## Fahrplan
@@ -107,7 +107,8 @@ smart-range-hood-esp32/
 - [x] Platine entwerfen (160 × 100 mm, 2 Lagen, THT, DRC fehlerfrei)
 - [ ] Werte der Vorschalt-Becherkondensatoren im Testaufbau ermitteln
 - [ ] Netzseite elektrisch prüfen lassen, dann Platine bestellen
-- [ ] ESP32-Firmware umsetzen (ESPHome-Testkonfigurationen vorhanden)
+- [x] ESP32-Firmware auf dem nackten Board, Funktionstest in Home Assistant bestanden
+- [ ] Endgültige Firmware auf der Platine (Kondensatorwerte, Temperatursensor)
 - [ ] MQTT und Home Assistant einbinden
 - [ ] Elektrische Sicherheits- und Funktionsprüfung durchführen
 
