@@ -1,0 +1,245 @@
+# ---------------------------------------------------------------------------
+# Dunstabzugshaube – Hauptkonfiguration (Funktionstest ohne Platine)
+#
+# Zweck:   Komplette Steuerlogik auf dem nackten ESP32-Board testen:
+#          Lüfter mit 4 Stufen (Relais-Ausgänge verriegelt, Anlauf-Boost),
+#          Licht-PWM, WLAN-Signal. Ohne Platine schalten die GPIOs ins Leere;
+#          sichtbar wird alles in Home Assistant und im Protokoll.
+#          Optional: je eine LED mit 330 Ω an GPIO16/17/18/19/25 gegen GND.
+# Board:   ESP32-DevKitC mit ESP-32U-Modul, externe Antenne
+# Stand:   02.12.2026, auf dem nackten Board geflasht, Platine noch nicht gebaut
+#
+# Belegung (Platine, siehe docs/konzept.md Abschnitt 6b):
+#   GPIO16 -> ULN2003 -> K1  Boost (direkt)
+#   GPIO17 -> ULN2003 -> K2  Stufe 1 (über CM1)
+#   GPIO18 -> ULN2003 -> K3  Stufe 2 (über CM2)
+#   GPIO19 -> ULN2003 -> K4  Stufe 3 (über CM3)
+#   GPIO25 -> Q1 (MOSFET) -> J5 Licht 12 V, PWM
+#   GPIO4  -> J6 DS18B20 (Block unten auskommentiert, bis der Sensor da ist)
+#   GPIO2  -> Board-LED als Status-LED
+#   Welche Stufe welche Becherkondensatoren bekommt, wird nach dem Testaufbau
+#   festgelegt; danach ggf. speed_count auf 3 setzen.
+#
+# Sicherheitslogik:
+#   - Nie zwei Relais gleichzeitig (Interlock + Script schaltet erst alle aus)
+#   - Relais intern, HA sieht nur den Lüfter
+#   - Start aus dem Stillstand immer mit 2 s Boost
+#   - Nach Neustart alles aus (restore_mode ALWAYS_OFF)
+#   - ULN2003 schaltet bei HIGH -> Relais NICHT invertiert
+#     (anders als viele fertige Relaismodule, die bei LOW schalten)
+#
+# Secrets: wifi_ssid, wifi_password, api_key gehören in die secrets.yaml
+#          des ESPHome-Add-ons in Home Assistant, NICHT ins Repo/Nextcloud.
+#          Im Add-on stehen Schlüssel und AP-Passwort direkt in der YAML,
+#          die vom Assistenten erzeugt wurde; dort nur den Teil ab
+#          "Ab hier: Funktion" einfügen.
+# ---------------------------------------------------------------------------
+
+# Pins und Zeiten stehen im Funktionsteil direkt, damit er sich ohne
+# substitutions in die Add-on-YAML einfügen lässt.
+substitutions:
+  device_name: dunstabzug
+
+esphome:
+  name: ${device_name}
+  friendly_name: dunstabzug
+
+esp32:
+  variant: esp32
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    encryption:
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "${device_name} Fallback Hotspot"
+
+captive_portal:
+
+# ===========================================================================
+# Ab hier: Funktion
+# ===========================================================================
+
+status_led:
+  pin: GPIO2
+
+# ---------------------------------------------------------------------------
+# Relais (intern, nur über das Script schaltbar)
+# ---------------------------------------------------------------------------
+switch:
+  - platform: gpio
+    id: k1_boost
+    pin: GPIO16
+    restore_mode: ALWAYS_OFF
+    internal: true
+    interlock: &relais_gruppe [k1_boost, k2_stufe1, k3_stufe2, k4_stufe3]
+    interlock_wait_time: 300ms
+
+  - platform: gpio
+    id: k2_stufe1
+    pin: GPIO17
+    restore_mode: ALWAYS_OFF
+    internal: true
+    interlock: *relais_gruppe
+    interlock_wait_time: 300ms
+
+  - platform: gpio
+    id: k3_stufe2
+    pin: GPIO18
+    restore_mode: ALWAYS_OFF
+    internal: true
+    interlock: *relais_gruppe
+    interlock_wait_time: 300ms
+
+  - platform: gpio
+    id: k4_stufe3
+    pin: GPIO19
+    restore_mode: ALWAYS_OFF
+    internal: true
+    interlock: *relais_gruppe
+    interlock_wait_time: 300ms
+
+globals:
+  - id: motor_laeuft
+    type: bool
+    restore_value: no
+    initial_value: "false"
+  - id: aktuelle_stufe
+    type: int
+    restore_value: no
+    initial_value: "0"
+
+# ---------------------------------------------------------------------------
+# Umschaltlogik
+# ---------------------------------------------------------------------------
+script:
+  - id: set_motor
+    mode: restart           # neuester Befehl gewinnt; jeder Lauf beginnt mit "alles aus"
+    parameters:
+      stufe: int
+    then:
+      - switch.turn_off: k1_boost
+      - switch.turn_off: k2_stufe1
+      - switch.turn_off: k3_stufe2
+      - switch.turn_off: k4_stufe3
+      - if:
+          condition:
+            lambda: "return stufe <= 0;"
+          then:
+            - lambda: "id(motor_laeuft) = false;"
+            - logger.log: "Motor aus"
+          else:
+            - delay: 300ms
+            - if:
+                condition:
+                  lambda: "return !id(motor_laeuft) && stufe < 4;"
+                then:
+                  - logger.log: "Anlauf mit Boost"
+                  - switch.turn_on: k1_boost
+                  - lambda: "id(motor_laeuft) = true;"
+                  - delay: 2s
+                  - switch.turn_off: k1_boost
+                  - delay: 300ms
+            - lambda: |-
+                id(motor_laeuft) = true;
+                ESP_LOGI("motor", "Stufe %d", stufe);
+                switch (stufe) {
+                  case 1: id(k2_stufe1).turn_on(); break;
+                  case 2: id(k3_stufe2).turn_on(); break;
+                  case 3: id(k4_stufe3).turn_on(); break;
+                  default: id(k1_boost).turn_on(); break;
+                }
+
+# ---------------------------------------------------------------------------
+# Lüfter und Licht für Home Assistant
+# ---------------------------------------------------------------------------
+fan:
+  - platform: template
+    id: hood_fan
+    name: "Lüfter"
+    speed_count: 4          # 1–3 = Stufen, 4 = Boost
+    restore_mode: ALWAYS_OFF
+    on_state:
+      - if:
+          condition:
+            lambda: |-
+              int ziel = id(hood_fan).state ? id(hood_fan).speed : 0;
+              return ziel != id(aktuelle_stufe);
+          then:
+            - lambda: "id(aktuelle_stufe) = id(hood_fan).state ? id(hood_fan).speed : 0;"
+            - script.execute:
+                id: set_motor
+                stufe: !lambda "return id(aktuelle_stufe);"
+
+output:
+  - platform: ledc
+    id: licht_pwm
+    pin: GPIO25
+    frequency: 1000Hz
+
+light:
+  - platform: monochromatic
+    id: hood_light
+    name: "Licht"
+    output: licht_pwm
+    restore_mode: ALWAYS_OFF
+
+# ---------------------------------------------------------------------------
+# Diagnose
+# ---------------------------------------------------------------------------
+sensor:
+  - platform: wifi_signal
+    name: "WLAN Signal"
+    update_interval: 30s
+  - platform: uptime
+    name: "Laufzeit"
+
+text_sensor:
+  - platform: template
+    name: "Motor Relais"
+    update_interval: 1s
+    lambda: |-
+      if (id(k1_boost).state)  return {"K1 Boost"};
+      if (id(k2_stufe1).state) return {"K2 Stufe 1"};
+      if (id(k3_stufe2).state) return {"K3 Stufe 2"};
+      if (id(k4_stufe3).state) return {"K4 Stufe 3"};
+      return {"aus"};
+
+button:
+  - platform: restart
+    name: "Neustart"
+
+# ---------------------------------------------------------------------------
+# Temperatur J6 – einkommentieren, sobald der DS18B20 angeschlossen ist
+# (4,7 kΩ von GPIO4 nach 3V3). Den Eintrag "- platform: dallas_temp" dann
+# in den bestehenden sensor:-Block oben verschieben.
+# ---------------------------------------------------------------------------
+# one_wire:
+#   - platform: gpio
+#     pin: GPIO4
+#
+#   - platform: dallas_temp
+#     id: temp_raum
+#     name: "Temperatur Aufnahmeraum"
+#     update_interval: 30s
+#
+# binary_sensor:
+#   - platform: template
+#     name: "Übertemperatur Aufnahmeraum"
+#     device_class: heat
+#     lambda: |-
+#       static bool warm = false;
+#       float t = id(temp_raum).state;
+#       if (isnan(t)) return {};
+#       if (t >= 60) warm = true;
+#       else if (t <= 55) warm = false;
+#       return warm;
