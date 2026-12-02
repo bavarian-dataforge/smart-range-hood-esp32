@@ -497,7 +497,7 @@ Die Haube enthält **230 V AC** und einen **260-W-Induktionsmotor**. Maßgeblich
 - Entladewiderstände an allen Kondensatoren im Netzteil
 - Auslegung, Aufbau und Prüfung (Isolationsmessung, Schutzleiterprüfung) der Netzspannungsbaugruppe **durch eine Elektrofachkraft**
 
-**Wer prüft:** Eine Elektrofachkraft für festgelegte Tätigkeiten prüft Layout und Aufbau. Ein Elektriker macht den Gegencheck und die Prüfung nach DIN VDE 0701-0702 vor der Inbetriebnahme. Der Selbstbau einer 230-V-Baugruppe geht über typische festgelegte Tätigkeiten hinaus, deshalb ist der Gegencheck durch den Elektriker fest eingeplant.
+**Wer prüft:** Die Elektrofachkraft für festgelegte Tätigkeiten prüft Layout, Aufbau und Netzseite selbst, Punkt für Punkt nach der Prüfliste unten (Abschnitt G), bevor Spannung anliegt. Ein Elektriker macht zum Abschluss nur die Messung nach DIN VDE 0701-0702 mit Prüfgerät und Protokoll (Schutzleiter, Isolation, Berührungsstrom). Die Elektronik auf der Kleinspannungsseite muss er nicht beurteilen. Der Selbstbau einer 230-V-Baugruppe geht über typische festgelegte Tätigkeiten hinaus, deshalb bleibt diese Messung als objektiver Nachweis fest eingeplant.
 
 ### Kaminofen und Abluftbetrieb (Stand 23.11.2026)
 
@@ -577,16 +577,19 @@ Erste Fassung (22.11.2026, Regel 2 mm): L–N mindestens 2,45 mm, über CM3 nur 
 - Antennenkabel (Kleinspannung) mit Abstand zu Netzleitungen aus dem Aufnahmeraum führen
 - Zugentlastung für alle 230-V-Leitungen auf der Trägerplatte (Kabelbinder)
 
-**G. Messungen nach dem Aufbau**
+**G. Checkliste vor dem ersten Einschalten und Messungen nach dem Aufbau**
 
-1. Sichtprüfung: Lötstellen Netzseite, keine Lotbrücken, Schlitz frei, Abdeckung Netzzone
-2. Isolationswiderstand L+N (gebrückt) gegen Kleinspannung (GND) mit 500 V DC: Soll ≥ 7 MΩ für verstärkt (Norm prüfen). Varistor und X2 liegen zwischen L und N, stören also nicht
-3. Isolationswiderstand L+N gegen PE
-4. Schutzleiterwiderstand Gehäuse ↔ PE der Zuleitung
-5. Erst Kleinspannung allein (12 V aus Labornetzteil): Relais klicken, ESP läuft
-6. Dann 230 V über Trenntrafo oder FI-geschützt, mit Glühlampe als Last statt Motor
-7. Motor anschließen, Spannung am Motor je Stufe messen (Abschnitt 3), Temperatur von CM und Relais nach 30 min
-8. Abschluss: Prüfung nach DIN VDE 0701-0702 durch den Elektriker, Protokoll ablegen
+**Grundregel: Kein Saft drauf, bevor die Punkte 0–4 einzeln abgehakt und gegengecheckt sind.** Gilt für den Testaufbau (Wagos, Becherkondensatoren) genauso wie für die fertige Platine. Jede Arbeit nur spannungsfrei, nach den fünf Sicherheitsregeln (freischalten, gegen Wiedereinschalten sichern, Spannungsfreiheit feststellen, erden und kurzschließen ist hier bei Niederspannung nicht nötig, benachbarte Teile abdecken).
+
+- [ ] 0. Spannungsfreiheit mit dem **zweipoligen Spannungsprüfer (Duspol)** feststellen, vorher und nachher an bekannter Spannung prüfen. Becherkondensatoren gelten erst nach Entladung als spannungsfrei (30 s warten, nachmessen)
+- [ ] 1. Sichtprüfung: Lötstellen Netzseite, keine Lotbrücken, Schlitz frei, Abdeckung Netzzone, alle Klemmen fest, Aderendhülsen, Zugentlastung, keine Leitung an Blechkanten
+- [ ] 2. Isolationswiderstand L+N (gebrückt) gegen Kleinspannung (GND) mit 500 V DC: Soll ≥ 7 MΩ für verstärkt (Norm prüfen). Varistor und X2 liegen zwischen L und N, stören also nicht
+- [ ] 3. Isolationswiderstand L+N gegen PE
+- [ ] 4. Schutzleiterwiderstand Gehäuse/Aufnahmeraum ↔ PE der Zuleitung (Durchgang mit dem Duspol als Vorprüfung, Messwert mit Prüfgerät)
+- [ ] 5. Erst Kleinspannung allein (12 V aus Labornetzteil): Relais klicken, ESP läuft
+- [ ] 6. Dann 230 V FI-geschützt, mit Glühlampe als Last statt Motor
+- [ ] 7. Motor anschließen, Spannung am Motor je Stufe messen (Abschnitt 3), Temperatur von CM und Relais nach 30 min
+- [ ] 8. Abschluss: Messung nach DIN VDE 0701-0702 durch den Elektriker, Protokoll ablegen
 
 ## 10. Offene Fragen
 
@@ -635,7 +638,8 @@ Erste Fassung (22.11.2026, Regel 2 mm): L–N mindestens 2,45 mm, über CM3 nur 
 - [x] Einkaufsliste Reichelt: [`hardware/einkaufsliste-reichelt.md`](../hardware/einkaufsliste-reichelt.md); Sicherungshalter dafür auf Schurter OGN umgestellt (22.11.2026)
 - [x] ESP32-DevKitC-32U (2 Stück mit Antenne) bestellt
 - [x] Q1 von SMD (AO3400A, SOT-23) auf bedrahteten IRLZ44N (TO-220) umgestellt (02.12.2026): Platine jetzt komplett THT, alles selbst lötbar, keine Teilbestückung nötig
-- [ ] Platine bestellen (nach Prüfung durch die EFKffT und Gegencheck durch den Elektriker)
+- [ ] Platine bestellen (nach Prüfung des Layouts durch die EFKffT)
+- [ ] Vor jedem ersten Einschalten (Testaufbau und Platine): Abschnitt 9, Prüfliste G, Punkte 0–4 abhaken, erst dann Spannung
 - [ ] DevKitC-Reihenabstand am echten Board nachmessen (Pinreihenfolge bereits geprüft, 02.12.2026)
 - [x] ESPHome-Konfiguration mit Zustandslogik, auf Dev-Board ohne Netzspannung getestet (`esphome/dunstabzug.yaml`, 02.12.2026)
 - [x] Add-on-Konfiguration: `reboot_timeout: 0s` ergänzt, Schlüssel und AP-Passwort in Secrets verschoben (02.12.2026)
