@@ -84,14 +84,14 @@
   <text x="1065" y="380" text-anchor="middle" font-size="12" fill="#777">bleibt unverändert</text>
 
   <!-- Unten: Kombinationen + Sicherheit -->
-  <text x="30" y="630" font-weight="bold">Kombinationen aus 6 / 8 / 12 µF</text>
+  <text x="30" y="630" font-weight="bold">Kombinationen aus 5 / 8 / 12 µF</text>
   <g font-size="14">
-    <text x="30" y="654">6 · 8 · 12 · 6+8 = 14 · 6+12 = 18 · 8+12 = 20 · alle = 26 µF</text>
+    <text x="30" y="654">5 · 8 · 12 · 5+8 = 13 · 5+12 = 17 · 8+12 = 20 · alle = 25 µF</text>
     <text x="30" y="684" font-weight="bold">Erwartung (grob gerechnet)</text>
     <text x="30" y="706">Stufe 2 ≈ 15–20 µF → ~0,8–0,9 A</text>
     <text x="30" y="726">Stufe 1 ≈ 10–12 µF → ~0,6 A</text>
     <text x="30" y="746">Vollgas (Brücke) → 1,15 A</text>
-    <text x="30" y="776" fill="#555">Start mit 14 µF, dann kleiner/größer, bis der Motor ruhig und sicher läuft.</text>
+    <text x="30" y="776" fill="#555">Start mit 13 µF, dann kleiner/größer, bis der Motor ruhig und sicher läuft.</text>
   </g>
   <text x="640" y="630" font-weight="bold" fill="#c00">Sicherheit</text>
   <g font-size="14" fill="#333">

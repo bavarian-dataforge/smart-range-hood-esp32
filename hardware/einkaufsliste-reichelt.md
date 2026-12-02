@@ -37,9 +37,9 @@ Nicht bei Reichelt: ESP32-DevKitC-32U mit Antenne (bei Amazon bestellt), Platine
 
 | Wofür         | Bauteil                                      | Reichelt-Artikel                                                                                                 | Menge                     | ca. €        | Hinweis                                                                                                                                                                                                   |
 |---------------|----------------------------------------------|------------------------------------------------------------------------------------------------------------------|---------------------------|--------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Stufen-Test   | Becherkondensator 6 µF, 450 V, MKSP-5P       | [I15KV560K-B](https://www.reichelt.de/de/de/shop/produkt/motor-betriebskond_6uf_450v_mksp-5p-440700)             | 1 | 5,02 | Flachstecker 6,3 mm, Ø 30 × 58 mm |
+| Stufen-Test   | Becherkondensator 5 µF, 450 V, MKSP-5P       | [I150V550K-C1](https://www.reichelt.de/de/de/shop/produkt/motor-betriebskond_5uf_450v_mksp-5p-440699)            | 1 | 4,96 | Litzen 250 mm, Ø 28 × 51 mm. Ersatz für den nicht lieferbaren 6 µF (I15KV560K-B) |
 | Stufen-Test   | Becherkondensator 8 µF, 450 V, MKSP-5P       | [I15KV580K-B](https://www.reichelt.de/de/de/shop/produkt/motor-betriebskond_8uf_450v_mksp-5p-440701)             | 1 | 5,23 | Flachstecker 6,3 mm, Ø 35 × 83 mm |
-| Stufen-Test   | Becherkondensator 12 µF, 450 V, MKSP-5P      | [I15KV612K-D](https://www.reichelt.de/de/de/shop/produkt/motor-betriebskond_12uf_450v_mksp-5p-440703)            | 1 | 6,90 | Litzen 250 mm, Ø 35 × 65 mm. Kombinationen 6/8/12 → 6 … 26 µF; die zwei Werte, die im Test passen, bleiben drin |
+| Stufen-Test   | Becherkondensator 12 µF, 450 V, MKSP-5P      | [I15KV612K-D](https://www.reichelt.de/de/de/shop/produkt/motor-betriebskond_12uf_450v_mksp-5p-440703)            | 1 | 6,90 | Litzen 250 mm, Ø 35 × 65 mm. Kombinationen 5/8/12 → 5 … 25 µF; die zwei Werte, die im Test passen, bleiben drin |
 | Befestigung   | Abstandsbolzen M3 × 10, Messing              | [ECON D3X10A5MT](https://www.reichelt.de/de/de/shop/produkt/abstandsbolzen_messing_m3_10_mm_innen_aussen-405416) | 4                         | 0,68         | plus M3-Schrauben/Muttern                                                                                                                                                                                 |
 | Bedienung     | Shelly BLU Button Tough 1                    | [SHELLY B-TOUGHI](https://www.reichelt.de/de/de/shop/produkt/shelly_blu_button_tough_1_ivory-372899)             | 1                         | 18,00        | Nachfolger des Button1, sendet ebenfalls BTHome. Auch bei Amazon o. Ä. kaufbar; wichtig ist **BLU** im Namen (Bluetooth), nicht der WLAN-„Shelly Button1“                                                 |
 | Licht         | LED G4, 12 V, 1,8 W, 185 lm, 3000 K, dimmbar | [GL 540975](https://www.reichelt.de/de/de/shop/produkt/led-lampe_g4_1_8_w_185_lm_3000_k_dimmbar-299670)          | **je Spot 1** (+1 Ersatz) | 3,60 / Stück | ersetzt die G4-Halogenlampen. Heller, wertig: Osram Superstar G4 2 W 200 lm ([OSR 075431904](https://www.reichelt.de/de/de/shop/produkt/led-lampe_superstar_g4_2_w_200_lm_2700_k_dimmbar-297924), 7,85 €) |
@@ -47,7 +47,7 @@ Nicht bei Reichelt: ESP32-DevKitC-32U mit Antenne (bei Amazon bestellt), Platine
 | Sensor J6     | Temperatursensor DS18B20, 1-Wire, TO-92       | [DS 18B20](https://www.reichelt.de/de/de/shop/produkt/digital_thermometer_1-wire_-_0_5_c_to-92-58169) | 1 | 1,41 | Temperatur im Aufnahmeraum, Warnung in Home Assistant. R10 (4,7 kΩ) mitbestücken |
 |               | **Summe Zubehör**                            |                                                                                                                  |                           | **ca. 50 €** |                                                                                                                                                                                                           |
 
-**Gesamt ca. 107 €** (A + B + C, ohne optionales Testgehäuse) plus Versand. Dazu kommen ESP32 (Amazon, 21 €) und die Platine.
+**Gesamt ca. 105 €** (A + B + C, ohne optionales Testgehäuse) plus Versand. Dazu kommen ESP32 (Amazon, 21 €) und die Platine.
 
 ## C. Testaufbau für die Stufen (vor der Platinenbestellung)
 
@@ -57,11 +57,11 @@ Aufbau und Ablauf: [Zeichnung](../docs/images/testaufbau-kondensatoren.png). Bec
 |---|---|---|---|---|---|
 | L-Verteilung | Wago 221-415, 5-Leiter | [WAGO 221-415](https://www.reichelt.de/de/de/shop/produkt/verbindungsklemme_5-leiteranschluss-149800) | 4 | 3,20 | Wago A/B, Kondensatoren parallel stecken |
 | N, PE | Wago 221-413, 3-Leiter | [WAGO 221-413](https://www.reichelt.de/de/de/shop/produkt/verbindungsklemme_3-leiteranschluss-149799) | 4 | 2,20 | |
-| Becherkondensator anschließen | Flachsteckhülse 6,3 mm, vollisoliert, 0,5–1,5 mm² | [WE F605638.1N](https://www.reichelt.de/de/de/shop/produkt/flachsteckhuelsen_mit_abzweig_-_0_5_1_5_mm_transp_vollisoli-189371) | 10 | 3,50 | für 6- und 8-µF-Becherkondensator (Flachstecker) |
+| Becherkondensator anschließen | Flachsteckhülse 6,3 mm, vollisoliert, 0,5–1,5 mm² | [WE F605638.1N](https://www.reichelt.de/de/de/shop/produkt/flachsteckhuelsen_mit_abzweig_-_0_5_1_5_mm_transp_vollisoli-189371) | 4 | 1,40 | nur für den 8-µF-Becherkondensator (Flachstecker), 2 Ersatz; 5 und 12 µF haben Litzen |
 | Entladen | Widerstand 470 kΩ, 2 W, 0414 | [2W METALL 470K](https://www.reichelt.de/de/de/shop/produkt/widerstand_metalloxidschicht_470_kohm_0414_2_w_5_-2355) | 3 | 0,39 | je Becherkondensator parallel in die Wagos; 2 W wegen Spannungsfestigkeit |
 | Testgehäuse (optional) | ABS UL94 V-0, IP54, 190 × 120 × 60 mm | [CRDCG0007](https://www.reichelt.de/de/de/shop/produkt/kunststoffgehaeuse_190_x_120_x_60_mm_ip_54-292723) | 1 | 10,95 | nur für den Aufbau auf dem Tisch. Wird direkt in der Haube getestet, entfällt es. Der Endausbau braucht kein Gehäuse (Aufnahmeraum, siehe Konzept 5a) |
 | Testgehäuse (optional) | Kabelverschraubung M16 | [ISM71502](https://www.reichelt.de/de/de/shop/produkt/kabelverschraubung_m16_grau-284014) | 2 | 2,40 | Zuleitung und Motor ins Testgehäuse |
-| | **Summe Test** | | | **ca. 9 €** (mit Testgehäuse ca. 22 €) | Leitung 1,5 mm² und Schuko-Verlängerung vorhanden |
+| | **Summe Test** | | | **ca. 7 €** (mit Testgehäuse ca. 21 €) | Leitung 1,5 mm² und Schuko-Verlängerung vorhanden |
 
 
 ## Hinweise
