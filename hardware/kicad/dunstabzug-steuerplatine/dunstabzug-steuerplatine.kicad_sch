@@ -3615,20 +3615,8 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Transistor_FET:AO3400A"
-			(property "ki_fp_filters" "SOT?23*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+		(symbol "Transistor_FET:IRLZ44N"
 			(pin_names
-				(offset 0)
 				(hide yes)
 			)
 			(exclude_from_sim no)
@@ -3647,7 +3635,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "AO3400A"
+			(property "Value" "IRLZ44N"
 				(at 5.08 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3658,7 +3646,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(property "Footprint" "Package_TO_SOT_THT:TO-220-3_Vertical"
 				(at 5.08 -1.905 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3671,7 +3659,7 @@
 					(justify left)
 				)
 			)
-			(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3400A.pdf"
+			(property "Datasheet" "http://www.irf.com/product-info/datasheets/data/irlz44n.pdf"
 				(at 5.08 -3.81 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3683,7 +3671,7 @@
 					(justify left)
 				)
 			)
-			(property "Description" "30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23"
+			(property "Description" "47A Id, 55V Vds, 22mOhm Rds Single N-Channel HEXFET Power MOSFET, TO-220AB"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3694,7 +3682,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "N-Channel MOSFET"
+			(property "ki_keywords" "N-Channel HEXFET MOSFET Logic-Level"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3705,7 +3693,18 @@
 					)
 				)
 			)
-			(symbol "AO3400A_0_1"
+			(property "ki_fp_filters" "TO?220*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "IRLZ44N_0_1"
 				(polyline
 					(pts
 						(xy 0.254 1.905)
@@ -3863,8 +3862,10 @@
 				)
 				(polyline
 					(pts
+						(xy 2.794 0.508)
 						(xy 2.921 0.381)
 						(xy 3.683 0.381)
+						(xy 3.81 0.254)
 					)
 					(stroke
 						(width 0)
@@ -3890,7 +3891,7 @@
 					)
 				)
 			)
-			(symbol "AO3400A_1_1"
+			(symbol "IRLZ44N_1_1"
 				(pin input line
 					(at -5.08 0 0)
 					(length 2.54)
@@ -3910,9 +3911,9 @@
 					)
 				)
 				(pin passive line
-					(at 2.54 -5.08 90)
+					(at 2.54 5.08 270)
 					(length 2.54)
-					(name "S"
+					(name "D"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3928,9 +3929,9 @@
 					)
 				)
 				(pin passive line
-					(at 2.54 5.08 270)
+					(at 2.54 -5.08 90)
 					(length 2.54)
-					(name "D"
+					(name "S"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -8530,7 +8531,7 @@
 		(uuid "bfc51c4e-5808-567d-a284-468168999bc3")
 	)
 	(symbol
-		(lib_id "Transistor_FET:AO3400A")
+		(lib_id "Transistor_FET:IRLZ44N")
 		(at 294.64 152.4 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8547,7 +8548,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "AO3400A"
+		(property "Value" "IRLZ44N"
 			(at 300.99 153.67 0)
 			(effects
 				(font
@@ -8556,7 +8557,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "Package_TO_SOT_THT:TO-220-3_Vertical"
 			(at 294.64 152.4 0)
 			(effects
 				(font
@@ -8565,7 +8566,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3400A.pdf"
+		(property "Datasheet" "http://www.irf.com/product-info/datasheets/data/irlz44n.pdf"
 			(at 294.64 152.4 0)
 			(effects
 				(font
@@ -8615,27 +8616,6 @@
 	)
 	(wire
 		(pts
-			(xy 297.18 157.48)
-			(xy 297.18 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1d24bd4d-7193-50dc-9bb0-1b07fca2b467")
-	)
-	(label "GND"
-		(at 297.18 160.02 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "1deb5356-aa5a-544c-8f40-6acb1c8fc3eb")
-	)
-	(wire
-		(pts
 			(xy 297.18 147.32)
 			(xy 297.18 144.78)
 		)
@@ -8643,7 +8623,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4b67517a-4cab-58b1-b504-32868f0953a2")
+		(uuid "1d24bd4d-7193-50dc-9bb0-1b07fca2b467")
 	)
 	(label "LED_NEG"
 		(at 297.18 144.78 90)
@@ -8652,6 +8632,27 @@
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
+		)
+		(uuid "1deb5356-aa5a-544c-8f40-6acb1c8fc3eb")
+	)
+	(wire
+		(pts
+			(xy 297.18 157.48)
+			(xy 297.18 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4b67517a-4cab-58b1-b504-32868f0953a2")
+	)
+	(label "GND"
+		(at 297.18 160.02 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
 		)
 		(uuid "74cf935e-b8af-56a0-8952-94193ac3b401")
 	)

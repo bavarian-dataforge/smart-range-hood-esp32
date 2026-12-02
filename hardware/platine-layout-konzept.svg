@@ -144,9 +144,14 @@
   <path d="M111.5 81 H116 V72 H118 M132 71 H137 V63" fill="none" stroke="#1e6b2e" stroke-width="0.6"/>
 
   <!-- MOSFET LED -->
-  <rect x="136" y="68" width="9" height="7" fill="#fff" stroke="#1e6b2e" stroke-width="0.5"/>
-  <text x="140.5" y="72.5" font-size="2.2" text-anchor="middle">Q1</text>
-  <text x="140.5" y="66.5" font-size="2" text-anchor="middle" fill="#555">LED-PWM</text>
+  <!-- Q1 IRLZ44N, TO-220 stehend (bedrahtet): Körper + Kühlfahne, Beinchen G/D/S -->
+  <rect x="136" y="68" width="10" height="4.5" fill="#fff" stroke="#1e6b2e" stroke-width="0.5"/>
+  <rect x="136" y="67" width="10" height="1.2" fill="#c9d3c9" stroke="#1e6b2e" stroke-width="0.3"/>
+  <path d="M138.5 72.5 V75 M141 72.5 V75 M143.5 72.5 V75" stroke="#1e6b2e" stroke-width="0.5"/>
+  <text x="141" y="71.3" font-size="2.1" text-anchor="middle">Q1</text>
+  <text x="141" y="78" font-size="1.8" text-anchor="middle" fill="#555">IRLZ44N</text>
+  <text x="141" y="80.4" font-size="1.8" text-anchor="middle" fill="#555">TO-220</text>
+  <text x="141" y="82.8" font-size="1.8" text-anchor="middle" fill="#555">LED-PWM</text>
 
   <!-- J5 LED Ausgang -->
   <rect x="148" y="78" width="9" height="11" fill="#fff" stroke="#1e6b2e" stroke-width="0.5"/>

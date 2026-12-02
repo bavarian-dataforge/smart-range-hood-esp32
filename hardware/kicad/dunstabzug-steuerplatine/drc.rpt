@@ -1,16 +1,16 @@
 ** Drc report for dunstabzug-steuerplatine.kicad_pcb **
-** Created on 2026-11-22T01:03:27 **
-** Report includes: Errors, Warnings, Exclusions **
+** Created on 2026-12-02T16:09:56 **
+** Report includes: Errors, Warnings **
 
 ** Found 8 DRC violations **
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; warning
     @(149.0000 mm, 52.0000 mm): Rectangle on Edge.Cuts
-    @(131.3800 mm, 101.9300 mm): Segment of K4 on F.Silkscreen
+    @(131.3800 mm, 69.9300 mm): Segment of K2 on F.Silkscreen
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; warning
     @(149.0000 mm, 52.0000 mm): Rectangle on Edge.Cuts
-    @(160.6200 mm, 114.5700 mm): Segment of K4 on F.Silkscreen
+    @(160.6200 mm, 82.5700 mm): Segment of K2 on F.Silkscreen
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; warning
     @(149.0000 mm, 52.0000 mm): Rectangle on Edge.Cuts
@@ -22,11 +22,11 @@
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; warning
     @(149.0000 mm, 52.0000 mm): Rectangle on Edge.Cuts
-    @(131.3800 mm, 69.9300 mm): Segment of K2 on F.Silkscreen
+    @(131.3800 mm, 101.9300 mm): Segment of K4 on F.Silkscreen
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; warning
     @(149.0000 mm, 52.0000 mm): Rectangle on Edge.Cuts
-    @(160.6200 mm, 82.5700 mm): Segment of K2 on F.Silkscreen
+    @(160.6200 mm, 114.5700 mm): Segment of K4 on F.Silkscreen
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; warning
     @(149.0000 mm, 52.0000 mm): Rectangle on Edge.Cuts

@@ -293,7 +293,7 @@ Sicherungswerte sind Richtwerte und werden von der Elektrofachkraft festgelegt. 
 | PS1 | AC/DC-Modul 12 V, 20 W (z. B. Mean Well IRM-20-12) | versorgt Relais, LED-Licht und über U2 den ESP32 |
 | U2 | Schaltregler 12 V → 5 V (z. B. Recom R-78E5.0-0.5) | 5 V an den ESP32-DevKit |
 | U1 | ULN2003A | treibt die 12-V-Relaisspulen, Freilaufdioden integriert |
-| Q1 | Logic-Level-MOSFET (z. B. AO3400 oder IRLZ44N), 100 Ω Gate, 10 kΩ Pull-down | PWM für LED-Licht |
+| Q1 | Logic-Level-MOSFET IRLZ44N, TO-220 bedrahtet, 100 Ω Gate, 10 kΩ Pull-down | PWM für LED-Licht; schaltet mit 3,3 V Gate, bei wenigen Watt kein Kühlkörper nötig |
 | J5 | Lichtausgang +12 V / LED− | zweiadrige Leitung zu den G4-LEDs |
 | J6 | Sensoranschluss DS18B20 (Reichelt DS 18B20) | Temperatur im Aufnahmeraum, Warnung ab 60 °C in Home Assistant (Firmware ergänzt 23.11.2026) |
 | ESP32 | DevKitC-32U auf Buchsenleisten (J7, J8) | IO16–19 → U1 (K1–K4), IO25 → Q1 (Licht-PWM), IO4 → 1-Wire |
@@ -345,24 +345,24 @@ $KP generate_pcb.py --apply-routes  # Bahnen, Vias und GND-Fläche eintragen
 - `generate_pcb.py`: Platzierung (Tabelle `PLACEMENT`), Netzklassen, `.kicad_dru`, schreibt `routing_pads.json`
 - `route_pcb.py`: Raster 0,5 mm, 2 Lagen, berücksichtigt die Abstände je Netzklasse, Rand- und Lochabstände sowie die Sperrfläche; schreibt `routing_result.json`. Freerouting scheidet aus, weil Java fehlt.
 
-Stand 22.11.2026:
+Stand 02.12.2026 (Q1 auf TO-220 umgestellt, neu verlegt):
 
 - Umriss 160 × 100 mm, vier M3-Löcher in den Ecken, **Frässchlitz 2 × 64 mm** bei x = 100 mm unter den Relais (zwischen Spulen- und Kontaktpins)
 - Alle 36 Bauteile nach dem Layout-Konzept platziert, Netze aus dem Schaltplan zugeordnet
 - **Netzklassen** (in `.kicad_pro`): `Netz` (230-V-Netze, Abstand **3 mm**, Bahn 2,5 mm), `SELV` (Kleinspannung, Bahn 0,4 mm, Versorgung 0,8 mm)
 - **Eigene Regeln** (`.kicad_dru`): Netz ↔ SELV mindestens **8 mm Luft- und Kriechstrecke**, Netz ↔ Netz mindestens **3 mm Kriechstrecke**, Netzbahnen mindestens 2 mm breit, Netzkupfer 2 mm vom Rand und 3,5 mm von den Befestigungslöchern
 - **Sperrfläche** „Isolationsbarriere" (x 95–105 mm): keine Leiterbahnen, Vias oder Kupferflächen
-- **Leiterbahnen verlegt:** 261 Segmente, 9 Vias; GND-Fläche auf der Unterseite der SELV-Zone
+- **Leiterbahnen verlegt:** 263 Segmente, 9 Vias; GND-Fläche auf der Unterseite der SELV-Zone
 - Netzklemmen J1, J3, J4 mit **7,5 mm Raster** (bei 5,08 mm blieben zwischen den Pads nur 2,5 mm). Entladewiderstände R1–R6 als drei Reihen mitten in der Netzzone, nicht mehr direkt an J4
 - Bestückungsdruck: „! 230 V AC !", Sicherungswerte, Klemmenbelegung
 - **DRC:** 0 offene Verbindungen, keine Abstands- oder Regelverstöße. Übrig sind 8 Hinweise, dass der Relais-Bestückungsdruck über den Schlitz läuft (unkritisch, wird beim Fertigen abgeschnitten)
 - Ansichten: `platine-kupfer.png` (Kupfer oben rot, unten blau), `platine-3d-oben.png`, `platine-3d-schraeg.png`, `platine-3d-klemmenseite.png`
 - 3D-Modelle der Netz-Schraubklemmen J1/J3/J4 (7,5 mm): KiCad liefert keine mit, daher Platzhalter aus `make_3d_terminals.py` (`hardware/kicad/3d/*.wrl`), von `generate_pcb.py` automatisch zugeordnet. Nur für die 3D-Ansicht, Gerber unverändert
 
-**Fertigungsdaten** (22.11.2026) in `hardware/gerber/`, gepackt als `hardware/dunstabzug-steuerplatine-gerber.zip` (12 Dateien, ohne Bohrpläne):
+**Fertigungsdaten** (02.12.2026) in `hardware/gerber/`, gepackt als `hardware/dunstabzug-steuerplatine-gerber.zip` (12 Dateien, ohne Bohrpläne):
 
 - Gerber: Kupfer, Lötstopp, Paste, Bestückungsdruck je oben/unten, `Edge_Cuts` (Umriss + Schlitz)
-- Bohrungen Excellon, getrennt: `PTH.drl` (139 Löcher, 0,4–1,5 mm) und `NPTH.drl` (4 × 3,2 mm Befestigung, 2 × 2,7 mm Haltezapfen der Sicherungshalter)
+- Bohrungen Excellon, getrennt: `PTH.drl` (142 Löcher, 0,4–1,5 mm) und `NPTH.drl` (4 × 3,2 mm Befestigung, 2 × 2,7 mm Haltezapfen der Sicherungshalter)
 - Bestellangaben: 2 Lagen, 1,6 mm FR-4, **Kupfer 35 µm (1 oz)**, Fräskontur inklusive Innenschlitz (beim Hersteller „Slot/Cutout“ prüfen)
 
 ```bash
@@ -634,7 +634,7 @@ Erste Fassung (22.11.2026, Regel 2 mm): L–N mindestens 2,45 mm, über CM3 nur 
 - [x] Netzabstand auf 3 mm erhöht, Klemmen 7,5 mm, neu verlegt, Gerber neu (22.11.2026)
 - [x] Einkaufsliste Reichelt: [`hardware/einkaufsliste-reichelt.md`](../hardware/einkaufsliste-reichelt.md); Sicherungshalter dafür auf Schurter OGN umgestellt (22.11.2026)
 - [x] ESP32-DevKitC-32U (2 Stück mit Antenne) bestellt
-- [ ] **Vor der Bestellung besprechen:** Q1 (AO3400A, SOT-23) ist das einzige SMD-Teil. Entweder selbst löten (Lötkolben mit feiner Spitze oder Heißluft, Flussmittel) oder Teilbestückung beim Hersteller (JLCPCB, LCSC C20917; dafür BOM + Bestückungsdatei erzeugen)
+- [x] Q1 von SMD (AO3400A, SOT-23) auf bedrahteten IRLZ44N (TO-220) umgestellt (02.12.2026): Platine jetzt komplett THT, alles selbst lötbar, keine Teilbestückung nötig
 - [ ] Platine bestellen (nach Prüfung durch die EFKffT und Gegencheck durch den Elektriker)
 - [ ] DevKitC-Reihenabstand am echten Board nachmessen (Pinreihenfolge bereits geprüft, 02.12.2026)
 - [x] ESPHome-Konfiguration mit Zustandslogik, auf Dev-Board ohne Netzspannung getestet (`esphome/dunstabzug.yaml`, 02.12.2026)

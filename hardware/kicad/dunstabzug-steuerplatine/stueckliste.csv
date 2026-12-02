@@ -21,7 +21,7 @@
 "K3","40.31 12V - Stufe 2","Relay_THT:Relay_SPDT_Finder_40.31","1",""
 "K4","40.31 12V - Stufe 3","Relay_THT:Relay_SPDT_Finder_40.31","1",""
 "PS1","IRM-20-12","Converter_ACDC:Converter_ACDC_MeanWell_IRM-20-xx_THT","1",""
-"Q1","AO3400A","Package_TO_SOT_SMD:SOT-23","1",""
+"Q1","IRLZ44N","Package_TO_SOT_THT:TO-220-3_Vertical","1",""
 "R1","470k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","1",""
 "R2","470k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","1",""
 "R3","470k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","1",""

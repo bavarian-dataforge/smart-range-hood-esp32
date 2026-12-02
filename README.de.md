@@ -63,7 +63,7 @@ Lokale Bedienung
          |        Home Assistant
          |
          v
-ULN2003A Relaistreiber         AO3400A MOSFET
+ULN2003A Relaistreiber         IRLZ44N MOSFET
          |                            |
    4 Relais (Finder 40.31)      12-V-LED-Beleuchtung (PWM-Dimmung)
          |

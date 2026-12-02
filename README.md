@@ -63,7 +63,7 @@ Local User Interface
          |        Home Assistant
          |
          v
-ULN2003A relay driver          AO3400A MOSFET
+ULN2003A relay driver          IRLZ44N MOSFET
          |                            |
    4 relays (Finder 40.31)      12 V LED lighting (PWM dimming)
          |

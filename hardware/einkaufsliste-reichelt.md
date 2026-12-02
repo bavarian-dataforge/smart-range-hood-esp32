@@ -26,12 +26,12 @@ Nicht bei Reichelt: ESP32-DevKitC-32U mit Antenne (bei Amazon bestellt), Platine
 | C4         | Elko 22 µF 25 V, 105 °C                 | [RAD FC 22/25](https://www.reichelt.de/de/de/shop/produkt/elko_radial_22_f_25_v_105_c_low_esr_5_x_7_mm_rm_2_5-84588)            | 1     | 0,25         |                                                                            |
 | U1         | ULN2003A, DIP-16                        | [ULN 2003A](https://www.reichelt.de/de/de/shop/produkt/seven-darlington-arrays_dip-16-22069)                                    | 1     | 0,26         |                                                                            |
 | U1         | IC-Sockel 16-polig                      | [GS 16P](https://www.reichelt.de/de/de/shop/produkt/ic-sockel_16-polig_superflach_gedreht_vergold_-8209)                        | 1     | 0,25         |                                                                            |
-| Q1         | MOSFET AO3400A, SOT-23                  | [AO3400A](https://www.reichelt.de/de/de/shop/produkt/mosfet_n-ch_30v_5_7a_0_018r_sot-23-166490)                                 | 2     | 0,36         | SMD, 1 Ersatz                                                              |
+| Q1         | MOSFET IRLZ44N, TO-220 (Logic-Level)    | [IRLZ 44N](https://www.reichelt.de/de/de/shop/produkt/mosfet_n-ch_55v_47a_110w_to-220ab-129819)                                 | 2     | 1,38         | bedrahtet, 1 Ersatz. Schaltet mit 3,3 V Gate, ohne Kühlkörper          |
 | J1, J3, J4 | Schraubklemme 2-polig, RM 7,5 mm, 300 V | [DG128 7,5-2](https://www.reichelt.de/de/de/shop/produkt/leiterplattenklemme_2_polig_rm_7_5_mm-276162)                          | **5** | 2,00         | J1 + J3 je 1, J4 = 3 Stück nebeneinander (je Kondensator eine)             |
 | J5         | Schraubklemme 2-polig, RM 5,08          | [MKDS 1,5 2 5,08](https://www.reichelt.de/de/de/shop/produkt/leiterplattenklemme_2_polig_rm_5_08_mm_0_14_-_1_5_mm_-440491)      | 1     | 0,98         | Licht 12 V                                                                 |
 | J6         | Schraubklemme 3-polig, RM 5,08          | [MKDS 1,5 3 5,08](https://www.reichelt.de/de/de/shop/produkt/leiterplattenklemme_3_polig_rm_5_08_mm_0_14_-_1_5_mm_-440492)      | 1     | 1,20         | optional (Sensor)                                                          |
 | J7, J8     | Buchsenleiste 1×20, RM 2,54             | [FIS BL 3 20G](https://www.reichelt.de/de/de/shop/produkt/buchsenleiste_1-reihig_1_x_20_-_2_54_mm-407140)                       | 2     | 7,98         | auf 19 Pole kürzen. Günstiger: BL 1X20G 2,54 (0,99 €, lieferbar ab 21.12.) |
-|            | **Summe Platine**                       |                                                                                                                                 |       | **ca. 47 €** |                                                                            |
+|            | **Summe Platine**                       |                                                                                                                                 |       | **ca. 48 €** |                                                                            |
 
 ## B. Rund um die Platine
 
@@ -47,7 +47,7 @@ Nicht bei Reichelt: ESP32-DevKitC-32U mit Antenne (bei Amazon bestellt), Platine
 | Sensor J6     | Temperatursensor DS18B20, 1-Wire, TO-92       | [DS 18B20](https://www.reichelt.de/de/de/shop/produkt/digital_thermometer_1-wire_-_0_5_c_to-92-58169) | 1 | 1,41 | Temperatur im Aufnahmeraum, Warnung in Home Assistant. R10 (4,7 kΩ) mitbestücken |
 |               | **Summe Zubehör**                            |                                                                                                                  |                           | **ca. 50 €** |                                                                                                                                                                                                           |
 
-**Gesamt ca. 106 €** (A + B + C, ohne optionales Testgehäuse) plus Versand. Dazu kommen ESP32 (Amazon, 21 €) und die Platine.
+**Gesamt ca. 107 €** (A + B + C, ohne optionales Testgehäuse) plus Versand. Dazu kommen ESP32 (Amazon, 21 €) und die Platine.
 
 ## C. Testaufbau für die Stufen (vor der Platinenbestellung)
 

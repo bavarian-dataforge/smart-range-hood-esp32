@@ -499,7 +499,7 @@
     "classes": [
       {
         "bus_width": 12,
-        "clearance": 0.2,
+        "clearance": 0.25,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
@@ -510,10 +510,48 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2147483647,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.2,
+        "track_width": 0.4,
         "tuning_profile": "",
-        "via_diameter": 0.6,
-        "via_drill": 0.3,
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 3.0,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Netz",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 2.5,
+        "tuning_profile": "",
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.25,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "SELV",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.5,
+        "tuning_profile": "",
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
         "wire_width": 6
       }
     ],
@@ -522,7 +560,88 @@
     },
     "net_colors": {},
     "netclass_assignments": {},
-    "netclass_patterns": []
+    "netclass_patterns": [
+      {
+        "netclass": "Netz",
+        "pattern": "/L_IN"
+      },
+      {
+        "netclass": "Netz",
+        "pattern": "/L_F"
+      },
+      {
+        "netclass": "Netz",
+        "pattern": "/L_PS"
+      },
+      {
+        "netclass": "Netz",
+        "pattern": "/N"
+      },
+      {
+        "netclass": "Netz",
+        "pattern": "/M_L"
+      },
+      {
+        "netclass": "Netz",
+        "pattern": "/CM1_A"
+      },
+      {
+        "netclass": "Netz",
+        "pattern": "/CM2_A"
+      },
+      {
+        "netclass": "Netz",
+        "pattern": "/CM3_A"
+      },
+      {
+        "netclass": "Netz",
+        "pattern": "/BL1"
+      },
+      {
+        "netclass": "Netz",
+        "pattern": "/BL2"
+      },
+      {
+        "netclass": "Netz",
+        "pattern": "/BL3"
+      },
+      {
+        "netclass": "Netz",
+        "pattern": "/SNUB"
+      },
+      {
+        "netclass": "SELV",
+        "pattern": "/+12V"
+      },
+      {
+        "netclass": "SELV",
+        "pattern": "/+5V"
+      },
+      {
+        "netclass": "SELV",
+        "pattern": "/+3V3"
+      },
+      {
+        "netclass": "SELV",
+        "pattern": "/GND"
+      },
+      {
+        "netclass": "SELV",
+        "pattern": "/K?_A2"
+      },
+      {
+        "netclass": "SELV",
+        "pattern": "/K?_CTRL"
+      },
+      {
+        "netclass": "SELV",
+        "pattern": "/LED_*"
+      },
+      {
+        "netclass": "SELV",
+        "pattern": "/ONEWIRE"
+      }
+    ]
   },
   "pcbnew": {
     "last_paths": {

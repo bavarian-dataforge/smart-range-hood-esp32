@@ -394,8 +394,11 @@ def build():
     s.text("LED-Licht 12 V (PWM)", 243, 130)
     s.part("Device", "R", "R8", "100R", 256.54, 152.4, FP_R, {"1": "LED_PWM", "2": "LED_G"})
     s.part("Device", "R", "R9", "10k", 271.78, 152.4, FP_R, {"1": "LED_G", "2": "GND"})
-    s.part("Transistor_FET", "AO3400A", "Q1", "AO3400A", 294.64, 152.4, "",
-           {"1": "LED_G", "2": "GND", "3": "LED_NEG"})
+    # Q1 bedrahtet (TO-220), Logic-Level: schaltet mit 3,3 V Gate voll durch.
+    # Pinbelegung TO-220: 1 = Gate, 2 = Drain (auch Kühlfahne), 3 = Source
+    s.part("Transistor_FET", "IRLZ44N", "Q1", "IRLZ44N", 294.64, 152.4,
+           "Package_TO_SOT_THT:TO-220-3_Vertical",
+           {"1": "LED_G", "2": "LED_NEG", "3": "GND"})
     s.part("Connector", "Screw_Terminal_01x02", "J5", "Licht +12V/LED-", 325.12, 152.4, FP_LV_2,
            {"1": "+12V", "2": "LED_NEG"})
 
