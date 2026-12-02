@@ -29,11 +29,12 @@
 #   - ULN2003 schaltet bei HIGH -> Relais NICHT invertiert
 #     (anders als viele fertige Relaismodule, die bei LOW schalten)
 #
-# Secrets: wifi_ssid, wifi_password, api_key gehören in die secrets.yaml
-#          des ESPHome-Add-ons in Home Assistant, NICHT ins Repo/Nextcloud.
-#          Im Add-on stehen Schlüssel und AP-Passwort direkt in der YAML,
-#          die vom Assistenten erzeugt wurde; dort nur den Teil ab
-#          "Ab hier: Funktion" einfügen.
+# Secrets: wifi_ssid, wifi_password, dunstabzug_api_key und
+#          dunstabzug_ap_password stehen in der secrets.yaml des
+#          ESPHome-Add-ons in Home Assistant, NICHT im Repo/Nextcloud.
+#          Diese Datei entspricht 1:1 der Konfiguration im Add-on.
+#          API-Schlüssel nur per USB-Flash ändern: OTA ist mit ihm
+#          verschlüsselt, ein neuer Schlüssel würde das Update blockieren.
 # ---------------------------------------------------------------------------
 
 # Pins und Zeiten stehen im Funktionsteil direkt, damit er sich ohne
@@ -52,7 +53,7 @@ logger:
 
 api:
   encryption:
-    key: !secret api_key
+    key: !secret dunstabzug_api_key
   reboot_timeout: 0s        # kein Neustart ohne Home Assistant (Lüfter liefe sonst aus)
 
 ota:
@@ -65,6 +66,7 @@ wifi:
   reboot_timeout: 0s        # kein Neustart ohne WLAN
   ap:
     ssid: "${device_name} Fallback Hotspot"
+    password: !secret dunstabzug_ap_password
 
 captive_portal:
 

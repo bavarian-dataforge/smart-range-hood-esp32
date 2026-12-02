@@ -395,7 +395,8 @@ Hauptkonfiguration: [`esphome/dunstabzug.yaml`](../firmware/esphome/dunstabzug.y
 - **Flashen:** erstes Mal per USB über den Web-Flasher des ESPHome-Add-ons, danach per WLAN. OTA nur verschlüsselt (`encryption:`), API mit Noise-Verschlüsselung.
 - **Relais auf der Platine nicht invertiert:** Der ULN2003 schaltet bei HIGH (anders als viele fertige Relaismodule).
 - **Funktionstest in Home Assistant bestanden:** Start aus dem Stillstand 2 s Boost, dann Zielstufe; Stufenwechsel ohne Boost mit 300 ms Pause; immer nur ein Relais (Interlock); nach Neustart alles aus; Licht an/aus/dimmbar.
-- **Noch offen:** `reboot_timeout: 0s` bei `wifi` und `api` auch in der Add-on-Konfiguration ergänzen; API-Schlüssel und AP-Passwort in die Secrets des Add-ons verschieben (stehen dort noch im Klartext); DS18B20 aktivieren, sobald vorhanden.
+- **Add-on-Konfiguration = Repo-Datei:** `reboot_timeout: 0s` bei `wifi` und `api`; API-Schlüssel und AP-Passwort liegen als `dunstabzug_api_key` / `dunstabzug_ap_password` in den Secrets des Add-ons, die YAML enthält keine geheimen Werte mehr (02.12.2026). Den API-Schlüssel nur per USB-Flash ändern, weil die OTA mit ihm verschlüsselt ist.
+- **Noch offen:** DS18B20 aktivieren, sobald vorhanden.
 
 **WLAN-Messung (02.12.2026):**
 
@@ -637,7 +638,7 @@ Erste Fassung (22.11.2026, Regel 2 mm): L–N mindestens 2,45 mm, über CM3 nur 
 - [ ] Platine bestellen (nach Prüfung durch die EFKffT und Gegencheck durch den Elektriker)
 - [ ] DevKitC-Reihenabstand am echten Board nachmessen (Pinreihenfolge bereits geprüft, 02.12.2026)
 - [x] ESPHome-Konfiguration mit Zustandslogik, auf Dev-Board ohne Netzspannung getestet (`esphome/dunstabzug.yaml`, 02.12.2026)
-- [ ] Add-on-Konfiguration: `reboot_timeout: 0s` ergänzen, Schlüssel und AP-Passwort in Secrets verschieben
+- [x] Add-on-Konfiguration: `reboot_timeout: 0s` ergänzt, Schlüssel und AP-Passwort in Secrets verschoben (02.12.2026)
 - [ ] Leistungsplatine fachgerecht entwickeln und prüfen lassen
 - [x] Home-Assistant-Integration (Gerät „dunstabzug“, 02.12.2026)
 - [ ] Inbetriebnahme und Kalibrierung dokumentieren
