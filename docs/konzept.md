@@ -202,7 +202,7 @@ Weitere Punkte:
 - **WLAN:** Kamin und Front sind aus Edelstahl (Front magnetisch), das schirmt Funk stark ab. ESP32-Modul mit Antennenbuchse (ESP32-WROOM-32**U**) und externer Antenne, Antenne durch eine Tülle nach außen führen. Vorher mit einem Dev-Board im eingebauten Zustand den Empfang testen.
 - **Leitungen:** Netz, Motor und Licht liegen bereits im Aufnahmeraum (Tabelle unten). Der Betriebskondensator bleibt am Motor. Querschnitte und Leitungsart (Temperaturbeständigkeit) durch die Fachkraft bestätigen.
 - **Offen:** nutzbare Höhe ≥ 100 mm (stehender Becherkondensator mit M8-Bolzen ≈ 95 mm).
-- **Testaufbau:** Für den Versuch auf dem Tisch liegen 230 V und geladene Becherkondensatoren offen. Dafür ist ein geschlossenes Testgehäuse sinnvoll (Einkaufsliste, optional). Wird direkt in der Haube getestet, nur spannungsfrei umstecken und im Betrieb abdecken.
+- **Testaufbau:** Für den Versuch auf dem Tisch liegen 230 V und geladene Becherkondensatoren offen. Dafür ist ein geschlossenes Testgehäuse sinnvoll (Einkaufsliste, optional). Wird direkt in der Haube getestet, nur spannungsfrei umstecken und im Betrieb abdecken. Drehbare 3D-Ansicht des Aufbaus: [`testaufbau-3d.html`](images/testaufbau-3d.html) (lokal im Browser öffnen, lädt die 3D-Bibliothek aus dem Internet).
 
 ### Vorhandene Leitungen im Anschlussraum (Stand 23.11.2026)
 

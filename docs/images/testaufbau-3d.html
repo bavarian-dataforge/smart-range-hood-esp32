@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testaufbau Becherkondensatoren 3D</title>
+<meta name="claude:search" content="Drehbare 3D-Ansicht eines Testaufbaus für einen Lüftermotor mit Vorschalt-Becherkondensatoren (5, 8 und 12 µF), Wago-Klemmen, Entladewiderständen und Messpunkten. Man wählt eine Kondensator-Kombination und sieht Kapazität, Blindwiderstand und geschätzte Motorspannung. Technische Werkbank-Darstellung mit farbigen Leitungen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: 3D-Bühne oben über die volle Breite, darunter Bedienleiste, dann Werte | Legende | Sicherheit */
+:root{
+  --bg:#f2f4f1; --surface:#ffffff; --ink:#1c2420; --muted:#5d6963; --line:#d5dbd6;
+  --accent:#0b7a63; --warn:#b3261e;
+  --stage:#e4e9e4; --plate:#c9d2ca;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131816; --surface:#1b2220; --ink:#e6ece8; --muted:#9aa8a1; --line:#2e3935;
+    --accent:#4fc7ab; --warn:#ff8a80; --stage:#0f1412; --plate:#2a3531; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131816; --surface:#1b2220; --ink:#e6ece8; --muted:#9aa8a1; --line:#2e3935;
+  --accent:#4fc7ab; --warn:#ff8a80; --stage:#0f1412; --plate:#2a3531; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.45}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 32px;display:flex;flex-direction:column;gap:14px}
+header h1{font-size:22px;font-weight:600;margin:0 0 4px;text-wrap:balance}
+header p{margin:0;color:var(--muted);max-width:70ch}
+#stage{position:relative;height:clamp(380px,62vh,620px);background:var(--stage);border:1px solid var(--line);border-radius:10px;overflow:hidden;touch-action:none}
+#stage canvas{display:block;width:100%;height:100%}
+.lbl{position:absolute;left:0;top:0;transform:translate(-50%,-50%);padding:2px 7px;border-radius:4px;background:var(--surface);border:1px solid var(--line);font-size:12px;line-height:1.3;white-space:nowrap;pointer-events:none;text-align:center}
+.lbl small{display:block;color:var(--muted);font-size:11px}
+.lbl.meas{border-color:var(--accent);color:var(--accent)}
+.lbl.off{opacity:.45}
+#stage.narrow .lbl small{display:none}
+#stage.narrow .lbl{font-size:11px;padding:1px 5px}
+.hint{position:absolute;right:10px;bottom:8px;font-size:12px;color:var(--muted);pointer-events:none}
+#fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--muted)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar .cap{font-size:13px;color:var(--muted);margin-right:4px}
+button{font:inherit;font-family:var(--font-mono);font-size:13px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:7px 11px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:500}
+button.bridge[aria-pressed="true"]{background:var(--warn);border-color:var(--warn)}
+.spacer{flex:1 1 20px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+section{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+section h2{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
+dt{color:var(--muted)}
+dd{margin:0;font-family:var(--font-mono);font-variant-numeric:tabular-nums;text-align:right}
+.note{margin:10px 0 0;font-size:13px;color:var(--muted)}
+ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.sw{display:inline-block;width:22px;height:5px;border-radius:3px;vertical-align:middle;margin-right:8px}
+.sw.gy{background:repeating-linear-gradient(90deg,#2e8b2e 0 6px,#e0cc00 6px 11px)}
+.safe li{padding-left:14px;position:relative}
+.safe li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--warn)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Testaufbau Vorschalt-Becherkondensatoren</h1>
+    <p>Ohne Platine: Die Becherkondensatoren hängen zwischen Wago A (Phase vom Netz) und Wago B (Phase zum Motor). Wähle eine Kombination und dreh die Ansicht mit der Maus oder dem Finger.</p>
+  </header>
+
+  <div id="stage">
+    <div id="fallback">Die 3D-Ansicht konnte nicht geladen werden (WebGL oder Bibliothek fehlt). Die 2D-Zeichnung liegt als testaufbau-kondensatoren.png im selben Ordner.</div>
+    <div class="hint">ziehen = drehen · Mausrad/Zwei Finger = zoomen · Rechtsklick = schieben</div>
+  </div>
+
+  <div class="bar" role="group" aria-label="Kondensator-Kombination">
+    <span class="cap">Gesteckt:</span>
+    <button type="button" id="b-5" data-set="5">5 µF</button>
+    <button type="button" id="b-8" data-set="8">8 µF</button>
+    <button type="button" id="b-12" data-set="12">12 µF</button>
+    <button type="button" id="b-13" data-set="5,8">5+8 = 13</button>
+    <button type="button" id="b-17" data-set="5,12">5+12 = 17</button>
+    <button type="button" id="b-20" data-set="8,12">8+12 = 20</button>
+    <button type="button" id="b-25" data-set="5,8,12">alle = 25</button>
+    <button type="button" id="b-br" class="bridge" data-set="bridge">Brücke (Vollgas)</button>
+    <span class="spacer"></span>
+    <button type="button" id="b-view">Ansicht zurücksetzen</button>
+  </div>
+
+  <div class="grid">
+    <section>
+      <h2>Gewählte Kombination</h2>
+      <dl>
+        <dt>Kapazität</dt><dd id="v-c">–</dd>
+        <dt>Blindwiderstand X<sub>C</sub></dt><dd id="v-x">–</dd>
+        <dt>Motorspannung, grob</dt><dd id="v-u">–</dd>
+        <dt>Strom, grob</dt><dd id="v-i">–</dd>
+      </dl>
+      <p class="note" id="v-note">Schätzung mit Motor ≈ 200 Ω. Die echten Werte liefert die Messung mit Stromzange und Multimeter.</p>
+    </section>
+    <section>
+      <h2>Leitungen</h2>
+      <ul>
+        <li><span class="sw" style="background:#8b4513"></span>braun: L vom Netz → Wago A</li>
+        <li><span class="sw" style="background:#2f7fe0"></span>blau am Motor: L von Wago B</li>
+        <li><span class="sw" style="background:#1e4f96"></span>blau am Netz: N → Wago N</li>
+        <li><span class="sw" style="background:#222"></span>schwarz am Motor: N</li>
+        <li><span class="sw gy"></span>gelb/grün: PE</li>
+        <li><span class="sw" style="background:#b3261e"></span>rot: Brücke statt Kondensator</li>
+        <li><span class="sw" style="background:#8a5bb0"></span>470 kΩ Entladewiderstand je Becherkondensator</li>
+      </ul>
+    </section>
+    <section class="safe">
+      <h2>Vor dem Einschalten</h2>
+      <ul>
+        <li>Umstecken nur bei gezogenem Stecker</li>
+        <li>30 s warten, dann am Becherkondensator 0 V messen</li>
+        <li>Im Betrieb nichts berühren, Aufbau abgedeckt</li>
+        <li>Kleinste Stufe 15 min laufen lassen, Motortemperatur prüfen</li>
+        <li>Prüfliste G im Konzept, Punkte 0–4 abhaken</li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var ok=window.THREE&&THREE.OrbitControls;
+  var renderer=null;
+  if(ok){try{renderer=new THREE.WebGLRenderer({antialias:true});}catch(e){ok=false;}}
+  if(!ok){document.getElementById('fallback').style.display='flex';setupPanelOnly();return;}
+
+  // ---------- Grundgerüst ----------
+  var scene=new THREE.Scene();
+  var camera=new THREE.PerspectiveCamera(38,1,10,4000);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  stage.insertBefore(renderer.domElement,stage.firstChild);
+  var controls=new THREE.OrbitControls(camera,renderer.domElement);
+  controls.enableDamping=true;controls.dampingFactor=.08;
+  controls.minDistance=180;controls.maxDistance=2200;controls.maxPolarAngle=Math.PI*0.49;
+  var HOME_DIR=new THREE.Vector3(-50,330,520), HOME_TGT=new THREE.Vector3(20,30,-10);
+  // schmale Fenster: Kamera weiter weg, damit der ganze Aufbau ins Bild passt
+  function home(){var a=(stage.clientWidth||1)/(stage.clientHeight||1),f=Math.max(1,1.75/a);
+    camera.position.copy(HOME_TGT).addScaledVector(HOME_DIR,f);controls.target.copy(HOME_TGT);controls.update();}
+  home();
+
+  scene.add(new THREE.HemisphereLight(0xffffff,0x8a938c,0.85));
+  var sun=new THREE.DirectionalLight(0xffffff,0.75);sun.position.set(-200,500,300);scene.add(sun);
+
+  function mat(c,o){return new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:.05},o||{}));}
+  function box(w,h,d,m,x,y,z){var b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);scene.add(b);return b;}
+  function cyl(r,h,m,x,y,z,axis){var c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,40),m);c.position.set(x,y,z);
+    if(axis==='x')c.rotation.z=Math.PI/2;if(axis==='z')c.rotation.x=Math.PI/2;scene.add(c);return c;}
+  function wire(pts,color,rad,dashed){
+    var curve=new THREE.CatmullRomCurve3(pts.map(function(p){return new THREE.Vector3(p[0],p[1],p[2]);}),false,'catmullrom',.5);
+    var g=new THREE.Group();
+    if(dashed){
+      var n=22;for(var i=0;i<n;i+=2){var sub=[];for(var k=0;k<=6;k++)sub.push(curve.getPoint((i+k/6)/n));
+        g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sub),8,rad,8,false),mat(color)));}
+    }else{
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(curve,64,rad||1.6,10,false),mat(color)));
+    }
+    scene.add(g);return g;
+  }
+  // gelb/grüne Leitung: grün mit gelben Ringen
+  function wireGY(pts){
+    var g=wire(pts,0x2e8b2e,1.8);
+    var curve=new THREE.CatmullRomCurve3(pts.map(function(p){return new THREE.Vector3(p[0],p[1],p[2]);}),false,'catmullrom',.5);
+    for(var t=.06;t<1;t+=.12){var a=curve.getPoint(t),b=curve.getPoint(Math.min(1,t+.05));
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(a,b),1,1.95,10,false),mat(0xe0cc00)));}
+    return g;
+  }
+
+  // ---------- Arbeitsplatte ----------
+  var plate=box(560,8,330,mat(0xc9d2ca,{roughness:.9}),20,-4,0);
+
+  // ---------- Netzleitung links ----------
+  cyl(5,110,mat(0x2a2a2a),-235,10,10,'x');            // Mantelleitung
+  box(46,34,40,mat(0x3a3a3a),-292,17,10);              // Schuko-Kupplung angedeutet
+
+  // ---------- Wago-Klemmen ----------
+  var mWago=mat(0xf2a900,{roughness:.4}), mWagoBody=mat(0xe9eef0,{transparent:true,opacity:.92,roughness:.3});
+  function wago(x,z,w){box(w,10,20,mWagoBody,x,5,z);box(w,4,7,mWago,x,11,z-5);}
+  // Wago A und B: je zwei 5-Leiter-Klemmen (221-415), miteinander gebrückt
+  wago(-120,-22,34);wago(-120,4,34);
+  wago(70,-22,34);wago(70,4,34);
+  wire([[-112,7,-12],[-104,16,-9],[-112,7,-6]],0x8b4513,1.4);   // Brücke A1–A2
+  wire([[62,7,-12],[54,16,-9],[62,7,-6]],0x2f7fe0,1.4);         // Brücke B1–B2
+  wago(-25,70,22);    // N  (221-413)
+  wago(-25,105,22);   // PE (221-413)
+
+  // ---------- Feste Leitungen ----------
+  wire([[-180,10,10],[-160,12,0],[-140,8,-4],[-137,7,4]],0x8b4513,1.8);                 // L Netz -> Wago A
+  wire([[-180,10,10],[-150,10,40],[-80,8,68],[-36,7,70]],0x1e4f96,1.8);                 // N Netz -> Wago N
+  wireGY([[-180,10,10],[-160,10,70],[-90,8,104],[-36,7,105]]);                           // PE Netz -> Wago PE
+  wire([[87,7,4],[110,14,8],[150,18,4],[188,30,-6]],0x2f7fe0,1.8);                      // L Wago B -> Motor (blau)
+  wire([[-14,7,70],[60,8,72],[140,10,50],[190,24,20]],0x222222,1.8);                    // N -> Motor (schwarz)
+  wireGY([[-14,7,105],[70,8,108],[160,10,84],[205,16,48]]);                              // PE -> Motor
+
+  // ---------- Motor mit Lüftergehäuse ----------
+  var mMotor=mat(0x8d98a3,{metalness:.5,roughness:.45});
+  cyl(46,96,mMotor,240,48,-20,'z');                    // Motor
+  cyl(12,20,mat(0x5c666e,{metalness:.6}),240,48,36,'z'); // Welle/Lager
+  cyl(78,58,mat(0xb9c2c9,{metalness:.3,roughness:.6}),240,80,-98,'z'); // Lüftergehäuse
+  box(70,60,58,mat(0xb9c2c9,{metalness:.3,roughness:.6}),300,128,-98);  // Ausblas
+  box(60,6,70,mat(0x6d7780),240,3,-20);                // Fuß
+  // Betriebskondensator 6,5 µF am Motor
+  cyl(15,52,mat(0xdfe3e6),305,26,30);
+  wire([[280,40,10],[296,58,24],[300,53,30]],0x8b4513,1.4);
+  wire([[270,30,20],[300,60,40],[310,53,30]],0x222222,1.4);
+
+  // ---------- Stromzange um die blaue Motorleitung ----------
+  var clamp=new THREE.Mesh(new THREE.TorusGeometry(13,3,12,40),mat(0x0b9a7c));
+  clamp.position.set(132,17,6);clamp.rotation.y=Math.PI/2;scene.add(clamp);
+  box(10,12,46,mat(0x0b9a7c),132,10,42);
+
+  // ---------- Becherkondensatoren ----------
+  var CAPS=[
+    {uf:5, x:-70, r:14,  h:51, info:'Litzen'},
+    {uf:8, x:-25, r:17.5,h:83, info:'Flachstecker'},
+    {uf:12,x:25,  r:17.5,h:65, info:'Litzen'}
+  ];
+  var CZ=-105;
+  CAPS.forEach(function(c,i){
+    c.body=cyl(c.r,c.h,mat(0xf4f1e8,{roughness:.5,transparent:true}),c.x,c.h/2,CZ);
+    c.capTop=cyl(c.r*.92,3,mat(0x3b4046,{transparent:true}),c.x,c.h+1.5,CZ);
+    var t1=[c.x-6,c.h+3,CZ], t2=[c.x+6,c.h+3,CZ];
+    c.pins=[cyl(1.6,8,mat(0xc0c5ca,{metalness:.8,transparent:true}),t1[0],c.h+6,CZ),
+            cyl(1.6,8,mat(0xc0c5ca,{metalness:.8,transparent:true}),t2[0],c.h+6,CZ)];
+    var za=-26+i*4, zb=-26+i*4;
+    // Leitungen: links nach Wago A, rechts nach Wago B
+    c.wA=wire([[t1[0],c.h+9,CZ],[t1[0]-14,c.h+16,CZ+22],[-108,26,-52+i*6],[-116+i*5,8,za]],0x7d8790,1.5);
+    c.wB=wire([[t2[0],c.h+9,CZ],[t2[0]+14,c.h+16,CZ+22],[62,26,-52+i*6],[64+i*5,8,zb]],0x7d8790,1.5);
+    // Entladewiderstand 470 kΩ parallel, über den Anschlüssen
+    c.res=new THREE.Group();
+    var rb=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.6,12,16),mat(0x8a5bb0));rb.rotation.z=Math.PI/2;rb.position.set(c.x,c.h+20,CZ);c.res.add(rb);
+    [[t1[0],-1],[t2[0],1]].forEach(function(p){
+      var leg=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([
+        new THREE.Vector3(p[0],c.h+9,CZ),new THREE.Vector3(p[0],c.h+19,CZ),new THREE.Vector3(c.x+p[1]*5,c.h+20,CZ)]),12,.7,6,false),mat(0xb9bec4,{metalness:.7}));
+      c.res.add(leg);});
+    scene.add(c.res);
+  });
+
+  // ---------- Brücke (Vollgas) ----------
+  var bridge=wire([[-103,8,4],[-60,30,20],[10,30,20],[53,8,4]],0xb3261e,1.9,true);
+
+  // ---------- Beschriftungen ----------
+  var labels=[];
+  function label(html,x,y,z,cls){var d=document.createElement('div');d.className='lbl'+(cls?' '+cls:'');d.innerHTML=html;stage.appendChild(d);
+    var l={el:d,p:new THREE.Vector3(x,y,z)};labels.push(l);return l;}
+  label('Netz 230 V<small>Schuko-Verlängerung</small>',-270,52,10);
+  label('Wago A<small>2 × 221-415 · L vom Netz</small>',-120,34,-9);
+  label('Wago B<small>2 × 221-415 · L zum Motor</small>',70,34,-9);
+  label('N<small>221-413</small>',-62,22,62);
+  label('PE<small>221-413</small>',-25,24,128);
+  label('Motor Gutmann<small>109942-00 · 260 W · 1,15 A</small>',240,176,-98);
+  label('Betriebskond. 6,5 µF<small>bleibt unverändert</small>',305,66,30);
+  label('Stromzange<small>um die blaue Motorleitung</small>',132,46,44,'meas');
+  label('U Motor messen<small>blau – schwarz</small>',196,60,14,'meas');
+  label('U Kondensator messen<small>Wago A – Wago B</small>',-25,58,-20,'meas');
+  CAPS.forEach(function(c){c.label=label(c.uf+' µF<small>'+c.info+' · 470 kΩ</small>',c.x,c.h+36,CZ);});
+  var bridgeLabel=label('Brücke<small>statt Kondensator</small>',-25,30,30);
+
+  // ---------- Zustand ----------
+  var buttons=[].slice.call(document.querySelectorAll('button[data-set]'));
+  function setFade(obj,on){obj.traverse?obj.traverse(function(m){if(m.material){m.material.transparent=true;m.material.opacity=on?1:.22;}}):0;}
+  function apply(sel){
+    var isBridge=sel==='bridge', set=isBridge?[]:sel.split(',').map(Number);
+    CAPS.forEach(function(c){var on=set.indexOf(c.uf)>=0;
+      c.wA.visible=on;c.wB.visible=on;setFade(c.body,on);setFade(c.capTop,on);c.pins.forEach(function(p){setFade(p,on);});setFade(c.res,on);
+      c.label.el.classList.toggle('off',!on);});
+    bridge.visible=isBridge;bridgeLabel.el.style.display=isBridge?'':'none';
+    buttons.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===sel));});
+    showValues(isBridge?null:set.reduce(function(a,b){return a+b;},0));
+  }
+  buttons.forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.set);});});
+  document.getElementById('b-view').addEventListener('click',home);
+
+  // ---------- Farben aus dem Theme ----------
+  function theme(){var cs=getComputedStyle(document.documentElement);
+    scene.background=new THREE.Color(cs.getPropertyValue('--stage').trim()||'#e4e9e4');
+    plate.material.color.set(cs.getPropertyValue('--plate').trim()||'#c9d2ca');}
+  theme();
+  if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',theme);}catch(e){}
+  new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+  // ---------- Größe und Schleife ----------
+  function resize(){var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;stage.classList.toggle('narrow',w<900);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+  if(window.ResizeObserver)new ResizeObserver(resize).observe(stage);window.addEventListener('resize',resize);resize();
+  var v=new THREE.Vector3();
+  function tick(){
+    controls.update();renderer.render(scene,camera);
+    var w=stage.clientWidth,h=stage.clientHeight;
+    for(var i=0;i<labels.length;i++){var l=labels[i];v.copy(l.p).project(camera);
+      var vis=v.z<1&&v.x>-1.05&&v.x<1.05&&v.y>-1.05&&v.y<1.05;
+      l.el.style.visibility=vis?'visible':'hidden';
+      if(vis)l.el.style.transform='translate(-50%,-50%) translate('+((v.x+1)/2*w).toFixed(1)+'px,'+((1-v.y)/2*h).toFixed(1)+'px)';}
+    requestAnimationFrame(tick);
+  }
+  apply('5,8');home();tick();
+
+  // ---------- Rechenwerte ----------
+  function fmt(n,d){return n.toFixed(d).replace('.',',');}
+  function showValues(c){
+    var R=200,U=230,$=function(id){return document.getElementById(id);};
+    if(c===null){$('v-c').textContent='Brücke';$('v-x').textContent='0 Ω';$('v-u').textContent='230 V';$('v-i').textContent='1,15 A';
+      $('v-note').textContent='Vollgas-Vergleich: Der Motor hängt direkt am Netz, wie mit Relais K1.';return;}
+    var X=1/(2*Math.PI*50*c*1e-6),Z=Math.sqrt(R*R+X*X);
+    $('v-c').textContent=c+' µF';$('v-x').textContent=fmt(X,0)+' Ω';$('v-u').textContent='ca. '+fmt(U*R/Z,0)+' V';$('v-i').textContent='ca. '+fmt(U/Z,2)+' A';
+    $('v-note').textContent=(c<10?'Vermutlich zu wenig: Der Motor läuft damit kaum sicher an. ':'')+'Schätzung mit Motor ≈ 200 Ω. Die echten Werte liefert die Messung mit Stromzange und Multimeter.';
+  }
+  function setupPanelOnly(){
+    var bs=[].slice.call(document.querySelectorAll('button[data-set]'));
+    bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});
+      showValues(b.dataset.set==='bridge'?null:b.dataset.set.split(',').map(Number).reduce(function(a,c){return a+c;},0));});});
+    document.getElementById('b-13').setAttribute('aria-pressed','true');showValues(13);
+  }
+})();
+</script>
+</body>
+</html>
