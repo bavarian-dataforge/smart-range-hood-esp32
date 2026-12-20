@@ -17,3 +17,6 @@ __pycache__/
 
 # Herstellerdatenblätter nur lokal (Urheberrecht), Übersicht in README.md
 hardware/datenblaetter/*.pdf
+
+# Private Unterlagen (Bestellungen, Rechnungen) gehören in den Basteln-Ordner
+docs/00_Documents/
