@@ -137,7 +137,13 @@ Schaltplan (ERC fehlerfrei), geroutete Platine (DRC fehlerfrei, 8 mm Luft- und K
 
 ## Lizenz
 
-Noch offen.
+| Teil | Lizenz |
+|---|---|
+| Firmware und Python-Skripte | [MIT](LICENSES/MIT.txt) |
+| Hardware (KiCad, Gerber, Zeichnungen) | [CERN-OHL-P-2.0](LICENSES/CERN-OHL-P-2.0.txt) |
+| Dokumentation und Bilder | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+
+Zuordnung pro Ordner in [LICENSE](LICENSE). Keine Gewährleistung: Aufbau und Betrieb eines netzbetriebenen Geräts nach diesem Projekt erfolgen auf eigene Gefahr.
 
 ---
 

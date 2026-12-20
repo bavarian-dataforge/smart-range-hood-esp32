@@ -19,19 +19,19 @@ The project combines embedded firmware, PCB design with KiCad, local operation a
 
 ## Existing Hardware
 
-| Component | Specification |
-|---|---|
-| Range hood | GUTMANN |
-| Motor | 109942-00 |
-| Supply | 230 V AC / 50 Hz |
-| Rated power | 260 W |
-| Rated current | 1.15 A |
-| Rated speed | 2100 rpm |
-| Run capacitor | 6.5 µF / 450 V AC |
-| Available PCB space | 140 × 180 mm |
-| EMI filter | Schurter FMW2-52-6/0.5 (5500.2044), 6 A — kept in the supply line |
-| Lighting | 12 V G4 spots (to be replaced by G4 LED) |
-| Controller | ESP32-WROOM-32U DevKitC V4 |
+| Component           | Specification                                                     |
+|---------------------|-------------------------------------------------------------------|
+| Range hood          | GUTMANN                                                           |
+| Motor               | 109942-00                                                         |
+| Supply              | 230 V AC / 50 Hz                                                  |
+| Rated power         | 260 W                                                             |
+| Rated current       | 1.15 A                                                            |
+| Rated speed         | 2100 rpm                                                          |
+| Run capacitor       | 6.5 µF / 450 V AC                                                 |
+| Available PCB space | 140 × 180 mm                                                      |
+| EMI filter          | Schurter FMW2-52-6/0.5 (5500.2044), 6 A — kept in the supply line |
+| Lighting            | 12 V G4 spots (to be replaced by G4 LED)                          |
+| Controller          | ESP32-WROOM-32U DevKitC V4                                        |
 
 The motor has been successfully tested at full speed.
 
@@ -41,12 +41,12 @@ The motor is a single-phase permanent-split capacitor (PSC) motor: main winding,
 
 **Capacitive step speed control** (no phase-angle control — PSC motors hum and overheat on triac dimmers):
 
-| Level | Relay | Series capacitor | Note |
-|---|---|---|---|
-| 3 (full) | K1 | none, direct | identical to the motor on mains |
-| 2 | K4 | ~15–20 µF / 450 V AC | estimate, tune in bench test |
-| 1 | K3 | ~10–12 µF / 450 V AC | estimate, tune in bench test |
-| (reserve) | K2 | — | optional 4th level |
+| Level     | Relay | Series capacitor     | Note                            |
+|-----------|-------|----------------------|---------------------------------|
+| 3 (full)  | K1    | none, direct         | identical to the motor on mains |
+| 2         | K4    | ~15–20 µF / 450 V AC | estimate, tune in bench test    |
+| 1         | K3    | ~10–12 µF / 450 V AC | estimate, tune in bench test    |
+| (reserve) | K2    | —                    | optional 4th level              |
 
 A series capacitor acts as a nearly loss-free reactance (X = 1/(2πfC)) and lowers the motor voltage. Relays are interlocked in firmware; every start from standstill runs 2 s at full speed (kick-start) before dropping to the target level.
 
@@ -137,7 +137,13 @@ Schematic (ERC clean), routed PCB (DRC clean, 8 mm clearance/creepage mains ↔ 
 
 ## License
 
-To be determined.
+| Part | License |
+|---|---|
+| Firmware and Python scripts | [MIT](LICENSES/MIT.txt) |
+| Hardware (KiCad, Gerber, drawings) | [CERN-OHL-P-2.0](LICENSES/CERN-OHL-P-2.0.txt) |
+| Documentation and images | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+
+Details per folder in [LICENSE](LICENSE). No warranty: building or operating a mains-powered device based on this project is at your own risk.
 
 ---
 

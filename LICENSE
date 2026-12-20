@@ -1,0 +1,33 @@
+Copyright (c) 2026 Bavarian Data Forge
+
+This repository contains software, hardware design files and documentation.
+Each part is licensed separately. The full license texts are in LICENSES/.
+
+Software: MIT License (LICENSES/MIT.txt)
+  - firmware/                          ESPHome configurations
+  - hardware/kicad/*.py                schematic, PCB and 3D generator scripts
+  - hardware/traegerplatte/*.py        carrier plate generator script
+
+Hardware: CERN Open Hardware Licence Version 2 - Permissive
+          (CERN-OHL-P-2.0, LICENSES/CERN-OHL-P-2.0.txt)
+  - hardware/kicad/                    KiCad project, footprints, 3D models
+  - hardware/gerber/, hardware/*-gerber.zip   manufacturing files
+  - hardware/traegerplatte/*.svg, *.pdf       carrier plate drawings
+  - hardware/platine-layout-konzept.svg       layout concept
+  (scripts in these folders: MIT, see above)
+
+Documentation: Creative Commons Attribution 4.0 International
+               (CC-BY-4.0, LICENSES/CC-BY-4.0.txt)
+  - README.md, README.de.md, docs/, hardware/*.md, hardware/einkaufsliste.xlsx,
+    images
+
+Third-party manufacturer datasheets are not part of this repository and are
+not covered by these licenses.
+
+SAFETY AND LIABILITY
+
+This project switches 230 V AC mains voltage. All three licenses exclude
+warranty and liability to the extent permitted by law. Building, installing
+or operating a mains-powered device based on this project is entirely at
+your own risk and must be checked and tested by a qualified electrician
+before use.
