@@ -20,3 +20,6 @@ hardware/datenblaetter/*.pdf
 
 # Private Unterlagen (Bestellungen, Rechnungen) gehören in den Basteln-Ordner
 docs/00_Documents/
+
+# Für einen bestimmten Drucker korrigierte Bohrschablone (nur lokal)
+hardware/traegerplatte/*-korrigiert.*

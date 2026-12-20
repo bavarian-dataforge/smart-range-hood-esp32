@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297" font-family="Helvetica, Arial, sans-serif">
+<rect width="210" height="297" fill="#fff"/>
+<text x="15" y="13" font-size="4" font-weight="bold">Trägerplatte 143 × 205 × 3 mm – Bohrbild bemaßt</text>
+<text x="15" y="18.5" font-size="2.6">Maße in mm. Quer (X) ab Mittellinie, Tiefe (Y) ab Vorderkante. Zeichnung nicht maßstäblich: Maße gelten, nicht abmessen.</text>
+<text x="15" y="23" font-size="2.6">Blick von oben. Mittellinie = 71,5 mm von der linken Kante (bei 143 mm Breite).</text>
+<rect x="52.0" y="34.0" width="121.55" height="174.25" fill="none" stroke="#000" stroke-width="0.4"/>
+<rect x="70.275" y="70.55" width="85.0" height="136.0" fill="#2f7d46" fill-opacity="0.08" stroke="#2f7d46" stroke-width="0.25" stroke-dasharray="2 1"/>
+<text x="112.775" y="138.55" font-size="2.6" text-anchor="middle" fill="#2f7d46">Platine 100 × 160</text>
+<circle cx="87.275" cy="52.275" r="17.0" fill="none" stroke="#1d4f99" stroke-width="0.25" stroke-dasharray="2 1"/>
+<circle cx="138.27499999999998" cy="52.275" r="17.0" fill="none" stroke="#1d4f99" stroke-width="0.25" stroke-dasharray="2 1"/>
+<path d="M112.775 31.0 V214.25" stroke="#000" stroke-width="0.2" stroke-dasharray="6 1.5 1 1.5"/>
+<text x="112.775" y="30.0" font-size="2.6" text-anchor="middle">Mittellinie</text>
+<circle cx="73.67" cy="73.95" r="1.36" fill="none" stroke="#c00" stroke-width="0.25"/>
+<path d="M71.17 73.95 H76.17 M73.67 71.45 V76.45" stroke="#c00" stroke-width="0.12"/>
+<circle cx="73.67" cy="203.15" r="1.36" fill="none" stroke="#c00" stroke-width="0.25"/>
+<path d="M71.17 203.15 H76.17 M73.67 200.65 V205.65" stroke="#c00" stroke-width="0.12"/>
+<circle cx="151.88" cy="73.95" r="1.36" fill="none" stroke="#c00" stroke-width="0.25"/>
+<path d="M149.38 73.95 H154.38 M151.88 71.45 V76.45" stroke="#c00" stroke-width="0.12"/>
+<circle cx="151.88" cy="203.15" r="1.36" fill="none" stroke="#c00" stroke-width="0.25"/>
+<path d="M149.38 203.15 H154.38 M151.88 200.65 V205.65" stroke="#c00" stroke-width="0.12"/>
+<circle cx="87.28" cy="52.27" r="3.61" fill="none" stroke="#c00" stroke-width="0.25"/>
+<path d="M84.78 52.27 H89.78 M87.28 49.77 V54.77" stroke="#c00" stroke-width="0.12"/>
+<circle cx="138.27" cy="52.27" r="3.61" fill="none" stroke="#c00" stroke-width="0.25"/>
+<path d="M135.77 52.27 H140.77 M138.27 49.77 V54.77" stroke="#c00" stroke-width="0.12"/>
+<circle cx="58.38" cy="202.30" r="1.36" fill="none" stroke="#c00" stroke-width="0.25"/>
+<path d="M55.88 202.30 H60.88 M58.38 199.80 V204.80" stroke="#c00" stroke-width="0.12"/>
+<circle cx="58.38" cy="192.95" r="1.36" fill="none" stroke="#c00" stroke-width="0.25"/>
+<path d="M55.88 192.95 H60.88 M58.38 190.45 V195.45" stroke="#c00" stroke-width="0.12"/>
+<circle cx="167.18" cy="202.30" r="1.36" fill="none" stroke="#c00" stroke-width="0.25"/>
+<path d="M164.68 202.30 H169.68 M167.18 199.80 V204.80" stroke="#c00" stroke-width="0.12"/>
+<circle cx="167.18" cy="192.95" r="1.36" fill="none" stroke="#c00" stroke-width="0.25"/>
+<path d="M164.68 192.95 H169.68 M167.18 190.45 V195.45" stroke="#c00" stroke-width="0.12"/>
+<circle cx="63.90" cy="176.80" r="1.70" fill="none" stroke="#c00" stroke-width="0.25"/>
+<path d="M61.40 176.80 H66.40 M63.90 174.30 V179.30" stroke="#c00" stroke-width="0.12"/>
+<circle cx="63.90" cy="171.70" r="1.70" fill="none" stroke="#c00" stroke-width="0.25"/>
+<path d="M61.40 171.70 H66.40 M63.90 169.20 V174.20" stroke="#c00" stroke-width="0.12"/>
+<circle cx="63.90" cy="125.80" r="1.70" fill="none" stroke="#c00" stroke-width="0.25"/>
+<path d="M61.40 125.80 H66.40 M63.90 123.30 V128.30" stroke="#c00" stroke-width="0.12"/>
+<circle cx="63.90" cy="120.70" r="1.70" fill="none" stroke="#c00" stroke-width="0.25"/>
+<path d="M61.40 120.70 H66.40 M63.90 118.20 V123.20" stroke="#c00" stroke-width="0.12"/>
+<circle cx="63.90" cy="83.30" r="1.70" fill="none" stroke="#c00" stroke-width="0.25"/>
+<path d="M61.40 83.30 H66.40 M63.90 80.80 V85.80" stroke="#c00" stroke-width="0.12"/>
+<circle cx="63.90" cy="78.20" r="1.70" fill="none" stroke="#c00" stroke-width="0.25"/>
+<path d="M61.40 78.20 H66.40 M63.90 75.70 V80.70" stroke="#c00" stroke-width="0.12"/>
+<circle cx="63.90" cy="45.05" r="1.70" fill="none" stroke="#c00" stroke-width="0.25"/>
+<path d="M61.40 45.05 H66.40 M63.90 42.55 V47.55" stroke="#c00" stroke-width="0.12"/>
+<circle cx="63.90" cy="39.95" r="1.70" fill="none" stroke="#c00" stroke-width="0.25"/>
+<path d="M61.40 39.95 H66.40 M63.90 37.45 V42.45" stroke="#c00" stroke-width="0.12"/>
+<circle cx="161.65" cy="176.80" r="1.70" fill="none" stroke="#c00" stroke-width="0.25"/>
+<path d="M159.15 176.80 H164.15 M161.65 174.30 V179.30" stroke="#c00" stroke-width="0.12"/>
+<circle cx="161.65" cy="171.70" r="1.70" fill="none" stroke="#c00" stroke-width="0.25"/>
+<path d="M159.15 171.70 H164.15 M161.65 169.20 V174.20" stroke="#c00" stroke-width="0.12"/>
+<circle cx="161.65" cy="125.80" r="1.70" fill="none" stroke="#c00" stroke-width="0.25"/>
+<path d="M159.15 125.80 H164.15 M161.65 123.30 V128.30" stroke="#c00" stroke-width="0.12"/>
+<circle cx="161.65" cy="120.70" r="1.70" fill="none" stroke="#c00" stroke-width="0.25"/>
+<path d="M159.15 120.70 H164.15 M161.65 118.20 V123.20" stroke="#c00" stroke-width="0.12"/>
+<circle cx="161.65" cy="83.30" r="1.70" fill="none" stroke="#c00" stroke-width="0.25"/>
+<path d="M159.15 83.30 H164.15 M161.65 80.80 V85.80" stroke="#c00" stroke-width="0.12"/>
+<circle cx="161.65" cy="78.20" r="1.70" fill="none" stroke="#c00" stroke-width="0.25"/>
+<path d="M159.15 78.20 H164.15 M161.65 75.70 V80.70" stroke="#c00" stroke-width="0.12"/>
+<circle cx="161.65" cy="45.05" r="1.70" fill="none" stroke="#c00" stroke-width="0.25"/>
+<path d="M159.15 45.05 H164.15 M161.65 42.55 V47.55" stroke="#c00" stroke-width="0.12"/>
+<circle cx="161.65" cy="39.95" r="1.70" fill="none" stroke="#c00" stroke-width="0.25"/>
+<path d="M159.15 39.95 H164.15 M161.65 37.45 V42.45" stroke="#c00" stroke-width="0.12"/>
+<path d="M87.28 54.27 V217.25" stroke="#777" stroke-width="0.12"/>
+<text x="87.28" y="218.75" font-size="2.6" text-anchor="end" transform="rotate(-90 87.28 218.75)">30</text>
+<path d="M138.27 54.27 V217.25" stroke="#777" stroke-width="0.12"/>
+<text x="138.27" y="218.75" font-size="2.6" text-anchor="end" transform="rotate(-90 138.27 218.75)">30</text>
+<path d="M73.67 75.95 V217.25" stroke="#777" stroke-width="0.12"/>
+<text x="73.67" y="218.75" font-size="2.6" text-anchor="end" transform="rotate(-90 73.67 218.75)">46</text>
+<path d="M151.88 75.95 V217.25" stroke="#777" stroke-width="0.12"/>
+<text x="151.88" y="218.75" font-size="2.6" text-anchor="end" transform="rotate(-90 151.88 218.75)">46</text>
+<path d="M63.90 41.95 V217.25" stroke="#777" stroke-width="0.12"/>
+<text x="63.90" y="218.75" font-size="2.6" text-anchor="end" transform="rotate(-90 63.90 218.75)">57,5</text>
+<path d="M161.65 41.95 V217.25" stroke="#777" stroke-width="0.12"/>
+<text x="161.65" y="218.75" font-size="2.6" text-anchor="end" transform="rotate(-90 161.65 218.75)">57,5</text>
+<path d="M58.38 194.95 V217.25" stroke="#777" stroke-width="0.12"/>
+<text x="58.38" y="218.75" font-size="2.6" text-anchor="end" transform="rotate(-90 58.38 218.75)">64</text>
+<path d="M167.18 194.95 V217.25" stroke="#777" stroke-width="0.12"/>
+<text x="167.18" y="218.75" font-size="2.6" text-anchor="end" transform="rotate(-90 167.18 218.75)">64</text>
+<path d="M52.00 210.25 V217.25" stroke="#777" stroke-width="0.12"/>
+<text x="52.00" y="218.75" font-size="2.6" text-anchor="end" transform="rotate(-90 52.00 218.75)">71,5</text>
+<path d="M173.55 210.25 V217.25" stroke="#777" stroke-width="0.12"/>
+<text x="173.55" y="218.75" font-size="2.6" text-anchor="end" transform="rotate(-90 173.55 218.75)">71,5</text>
+<text x="112.775" y="218.75" font-size="2.6" text-anchor="end" transform="rotate(-90 112.775 218.75)">0</text>
+<text x="112.775" y="235.25" font-size="2.6" text-anchor="middle">X ab Mittellinie, nach links und rechts gleich</text>
+<path d="M52.5 203.15 H48 L44 203.15 H42" stroke="#777" stroke-width="0.12" fill="none"/>
+<text x="41" y="204.05" font-size="2.6" text-anchor="end">6</text>
+<path d="M52.5 202.30 H48 L44 199.65 H42" stroke="#777" stroke-width="0.12" fill="none"/>
+<text x="41" y="200.55" font-size="2.6" text-anchor="end">7</text>
+<path d="M52.5 192.95 H48 L44 192.95 H42" stroke="#777" stroke-width="0.12" fill="none"/>
+<text x="41" y="193.85" font-size="2.6" text-anchor="end">18</text>
+<path d="M52.5 174.25 H48 L44 174.25 H42" stroke="#777" stroke-width="0.12" fill="none"/>
+<text x="41" y="175.15" font-size="2.6" text-anchor="end">40 ± 3</text>
+<path d="M52.5 123.25 H48 L44 123.25 H42" stroke="#777" stroke-width="0.12" fill="none"/>
+<text x="41" y="124.15" font-size="2.6" text-anchor="end">100 ± 3</text>
+<path d="M52.5 80.75 H48 L44 80.75 H42" stroke="#777" stroke-width="0.12" fill="none"/>
+<text x="41" y="81.65" font-size="2.6" text-anchor="end">150 ± 3</text>
+<path d="M52.5 73.95 H48 L44 73.95 H42" stroke="#777" stroke-width="0.12" fill="none"/>
+<text x="41" y="74.85" font-size="2.6" text-anchor="end">158</text>
+<path d="M52.5 52.27 H48 L44 52.27 H42" stroke="#777" stroke-width="0.12" fill="none"/>
+<text x="41" y="53.17" font-size="2.6" text-anchor="end">183,5</text>
+<path d="M52.5 42.50 H48 L44 42.50 H42" stroke="#777" stroke-width="0.12" fill="none"/>
+<text x="41" y="43.40" font-size="2.6" text-anchor="end">195 ± 3</text>
+<path d="M52.5 34.00 H48 L44 34.00 H42" stroke="#777" stroke-width="0.12" fill="none"/>
+<text x="41" y="34.90" font-size="2.6" text-anchor="end">205 (Hinterkante)</text>
+<text x="41" y="209.15" font-size="2.6" text-anchor="end" font-weight="bold">0 Vorderkante</text>
+<path d="M52 208.25 H42" stroke="#000" stroke-width="0.2"/>
+<text x="15" y="244.25" font-size="3.2" font-weight="bold">Bohrtabelle</text>
+<text x="15" y="249.2" font-size="2.6" font-weight="bold">Zweck</text>
+<text x="82" y="249.2" font-size="2.6" font-weight="bold">Anzahl</text>
+<text x="97" y="249.2" font-size="2.6" font-weight="bold">Ø</text>
+<text x="108" y="249.2" font-size="2.6" font-weight="bold">X ab Mitte</text>
+<text x="128" y="249.2" font-size="2.6" font-weight="bold">Y ab Vorderkante</text>
+<text x="15" y="253.7" font-size="2.6">Abstandsbolzen Platine M3</text>
+<text x="82" y="253.7" font-size="2.6">4</text>
+<text x="97" y="253.7" font-size="2.6">3,2</text>
+<text x="108" y="253.7" font-size="2.6">± 46</text>
+<text x="128" y="253.7" font-size="2.6">6 und 158</text>
+<text x="15" y="258.1" font-size="2.6">Becherkondensator M8</text>
+<text x="82" y="258.1" font-size="2.6">2</text>
+<text x="97" y="258.1" font-size="2.6">8,5</text>
+<text x="108" y="258.1" font-size="2.6">± 30</text>
+<text x="128" y="258.1" font-size="2.6">183,5</text>
+<text x="15" y="262.4" font-size="2.6">Winkel vorne M3, Senkkopf von unten</text>
+<text x="82" y="262.4" font-size="2.6">4</text>
+<text x="97" y="262.4" font-size="2.6">3,2</text>
+<text x="108" y="262.4" font-size="2.6">± 64</text>
+<text x="128" y="262.4" font-size="2.6">7 und 18</text>
+<text x="15" y="266.9" font-size="2.6">Kabelbinder</text>
+<text x="82" y="266.9" font-size="2.6">16</text>
+<text x="97" y="266.9" font-size="2.6">4,0</text>
+<text x="108" y="266.9" font-size="2.6">± 57,5</text>
+<text x="128" y="266.9" font-size="2.6">37/43, 97/103, 147/153, 192/198</text>
+<path d="M15 246.05 H195" stroke="#000" stroke-width="0.2"/>
+<text x="15" y="272.85" font-size="2.6" font-weight="bold">Kontrollmaße nach dem Anreißen</text>
+<text x="15" y="277.4" font-size="2.6">Platinenbolzen: 92 quer, 152 längs, Diagonale 177,7 (beide Diagonalen gleich = rechtwinklig)</text>
+<text x="15" y="281.6" font-size="2.6">Becherkondensatoren: 60 Mitte zu Mitte. Winkel: 128 quer, 11 längs. Kabelbinder: 115 quer</text>
+<text x="15" y="285.8" font-size="2.6">Vorgehen: Mittellinie mit Anschlagwinkel ab Vorderkante anreißen, Y-Maße mit Winkel quer, X-Maße von der Mittellinie</text>
+<text x="15" y="290.0" font-size="2.6">abtragen, körnen, erst Ø 2 vorbohren, dann aufbohren. Platte vorher auf 143 × 205 sägen und Kanten rechtwinklig prüfen.</text>
+</svg>
