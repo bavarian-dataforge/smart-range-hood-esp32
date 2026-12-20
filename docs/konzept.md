@@ -512,16 +512,16 @@ Im Haus steht ein Kaminofen mit Außenluftzufuhr. Die Haube arbeitet im Abluftbe
 
 ### Prüfliste Netzseite (Stand 22.11.2026)
 
-Normwerte aus EN 60335-1 bzw. IEC 60664-1 sind aus dem Gedächtnis eingetragen und **in der Norm nachzuschlagen**. Annahme: Verschmutzungsgrad 2 (geschlossener Metall-Aufnahmeraum im Haubenkörper; Fettnebel nicht ganz auszuschließen, deshalb 8 mm statt 6 mm Kriechstrecke), Überspannungskategorie II, Isolierstoffgruppe IIIa (FR-4).
+Normwerte nach IEC 60664-1 (Tabellen F.1, F.2, F.4 laut TI SLUP419), Bauteilwerte aus den Datenblättern, beides geprüft am 20.12.2026: [`hardware/datenblaetter/`](../hardware/datenblaetter/README.md). Den Normtext selbst haben wir nicht. Annahme: Verschmutzungsgrad 2 (geschlossener Metall-Aufnahmeraum im Haubenkörper; Fettnebel nicht ganz auszuschließen, deshalb 8 mm statt 6 mm Kriechstrecke), Überspannungskategorie II, Isolierstoffgruppe IIIa (FR-4).
 
 **A. Isolation Netz ↔ Kleinspannung (verstärkt)**
 
 | Punkt | Soll (prüfen) | Ist auf der Platine |
 |---|---|---|
-| Luftstrecke verstärkt, 230 V | ca. 3 mm | ≥ 8 mm (DRC-Regel) |
-| Kriechstrecke verstärkt, 230 V, VG 2 | ca. 5 mm | ≥ 8 mm, zusätzlich Schlitz 2 × 64 mm |
-| Relais K1–K4 Spule ↔ Kontakt | verstärkt, 6 kV Stoß | Datenblatt Finder 40.31 prüfen |
-| Netzteil PS1 Eingang ↔ Ausgang | verstärkt, Schutzklasse II | IRM-20-12: 3 kV AC, Datenblatt prüfen |
+| Luftstrecke verstärkt, 230 V | 3,0 mm (ÜK II, 4 kV); bei ÜK III 5,5 mm | ≥ 8 mm (DRC-Regel) |
+| Kriechstrecke verstärkt, 250 V, VG 2, IIIa | ca. 5,0 mm (2 × 2,5 mm) | ≥ 8 mm, zusätzlich Schlitz 2 × 64 mm |
+| Relais K1–K4 Spule ↔ Kontakt | verstärkt, 6 kV Stoß | ok: verstärkt, 8 mm Luft-/Kriechstrecke, 6 kV, 4000 V AC (VG 3) |
+| Netzteil PS1 Eingang ↔ Ausgang | verstärkt, Schutzklasse II | ok: 4,2 kV AC, IEC 62368-1 und 61558-2-16 |
 | Kupfer Netz ↔ Befestigungsloch | Schraube ggf. am Metallgehäuse (PE) | ≥ 3,5 mm |
 
 **B. Abstände innerhalb der Netzseite (Funktionsisolierung)**
@@ -531,16 +531,16 @@ Erste Fassung (22.11.2026, Regel 2 mm): L–N mindestens 2,45 mm, über CM3 nur 
 **Umgesetzt (22.11.2026):** Netz ↔ Netz jetzt **3 mm Luft- und Kriechstrecke** als DRC-Regel, Platine neu verlegt, DRC ohne Verstöße. Dafür Netzklemmen auf 7,5 mm Raster umgestellt und R1–R6 versetzt.
 
 - Soll für Funktionsisolierung bei 250 V, VG 2, gedruckte Schaltung: je nach Norm ca. 1,25 mm (IEC 60664-1, Leiterplatte) bis 2,5 mm (EN 60335-1). 3 mm liegt über beiden. Normwert trotzdem nachschlagen
-- Selbst prüfen: Abstände innerhalb der Bauteile (Relais-Kontakte, Sicherungshalter) laut Datenblatt, die prüft die DRC nicht gegen 3 mm
+- Abstände innerhalb der Bauteile laut Datenblatt: Relais offener Kontakt 1000 V AC, Sicherungshalter OGN > 3 kV zwischen aktiven Teilen, 500 V AC. Ok
 
 **C. Absicherung und Strombelastbarkeit**
 
-- Motor 260 W → ca. 1,13 A; Netzteil 20 W → ca. 0,15 A (Einschaltstrom IRM-20-12 laut Datenblatt prüfen)
+- Motor 260 W → ca. 1,13 A; Netzteil 20 W → ca. 0,15 A (Einschaltstrom IRM-20-12 typ. 40 A Kaltstart; F2 T1 A hat 1,1 A²s, reicht knapp, sonst T1,6 A, siehe Datenblatt-Übersicht)
 - F1 T2,5A: Faktor ca. 2 über Nennstrom, träge für Motoranlauf. Passt der Wert zur Leitung und zum Vorschalt-LS?
 - F2 T1A vor PS1
 - Netzbahnen 2,5 mm bei 35 µm: ca. 5–6 A bei 10 K Erwärmung → reichlich
-- Relais 10 A / 250 V AC, Spitzenstrom laut Datenblatt (ca. 20 A)
-- Klemmen J1/J3/J4: 7,5 mm Raster, 300 V; Klemmbereich laut Datenblatt (typisch bis 2,5 mm²)
+- Relais 40.31: 12 A / 250 V AC, Spitzenstrom 20 A, AC15 1000 VA, Motor bis 0,55 kW. Ok
+- Klemmen J1/J3/J4 (Degson DG128-7.5): 450 V / 18 A (IEC), bis 2,5 mm², 0,4 Nm, abisolieren 6–7 mm. Ok
 - Leitungsquerschnitte (Strom ist klein, Querschnitt folgt aus mechanischer Festigkeit und Vorsicherung):
 
 | Leitung | Strom | Vorschlag | Bemerkung |
